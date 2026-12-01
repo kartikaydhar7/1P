@@ -450,6 +450,57 @@ footer a{color:var(--ink-2)}
 [data-embed="1"] .themebtn{display:none}
 [data-embed="1"] header.top{display:none}
 [data-embed="1"] .filters{top:0}
+
+/* ---------------- Tracking tab (partner follow-ups) ---------------- */
+.vtabs{display:flex;align-items:center;gap:2px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.vtabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;
+  padding:10px 14px;font:600 13.5px var(--f);color:var(--muted);cursor:pointer}
+.vtabs button:hover{color:var(--ink)}
+.vtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+.vtabs button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:6px 6px 0 0}
+.vtabs-note{margin-left:auto;font-size:11.5px;color:var(--muted)}
+#track .card{margin-bottom:14px}
+#track .kpis{margin-bottom:14px}
+.trk-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:13px}
+.trk-head .grow{flex:1;min-width:0}
+.trk-actions{display:flex;gap:6px;flex-wrap:wrap}
+.trk-btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:600 12px var(--f);
+  color:var(--ink);cursor:pointer;white-space:nowrap}
+.trk-btn:hover{border-color:var(--brand);color:var(--brand-str)}
+.trk-btn:focus-visible,.trk-chip:focus-visible,.trk-band:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.trk-btn.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-str)}
+.trk-btn:disabled{opacity:.45;cursor:default;border-color:var(--line);color:var(--ink)}
+.trk-band{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;
+  border-bottom:1px dashed var(--muted);text-align:left}
+.trk-band:hover{color:var(--brand-str);border-bottom-color:var(--brand)}
+.trk-meter{display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--track);vertical-align:middle;
+  margin-left:9px;overflow:hidden}
+.trk-meter i{display:block;height:100%;background:var(--brand)}
+.trk-stale{color:var(--warn,#9A6410);font-weight:700}
+table.tbl tr.trk-total td{font-weight:700;background:var(--card-2)}
+.trk-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.trk-chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font:600 12px var(--f);
+  color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.trk-chip .c{font-family:var(--fm);font-weight:500;color:var(--muted);margin-left:6px}
+.trk-chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-str)}
+.trk-chip.clear{border-style:dashed}
+.trk-search{margin-left:auto;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:500 12.5px var(--f);
+  background:var(--card);color:var(--ink);min-width:220px}
+#track table.tbl select,#track table.tbl input{font:500 12px var(--f);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:7px;padding:5px 7px;max-width:100%}
+#track table.tbl select:focus-visible,#track table.tbl input:focus-visible,.trk-search:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+#track table.tbl select.st{border-left-width:4px}
+#track table.tbl select.st-untouched{border-left-color:var(--pu)} #track table.tbl select.st-contacted{border-left-color:var(--p3)}
+#track table.tbl select.st-meeting{border-left-color:var(--fam1)} #track table.tbl select.st-interested{border-left-color:var(--fam2)}
+#track table.tbl select.st-won{border-left-color:var(--ok,#2f7050)} #track table.tbl select.st-lost{border-left-color:var(--muted)}
+.trk-val{width:84px;text-align:right;font-family:var(--fm)!important}
+.trk-note{width:100%;min-width:150px}
+.trk-tag{display:inline-block;margin-top:3px;font:600 10px var(--fm);letter-spacing:.3px;text-transform:uppercase;
+  color:var(--warn,#9A6410);background:var(--fam3-soft);border-radius:4px;padding:2px 6px}
+.trk-pager{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:10px;font-size:12px;color:var(--muted)}
+.trk-msg{font-size:12px;color:var(--ink-2);min-height:16px;margin-top:8px}
+.trk-demo{font-size:11.5px;color:var(--muted);margin:-4px 0 14px}
+@media (max-width:900px){ .trk-search{margin-left:0;min-width:0;flex:1 1 100%} .trk-head{flex-wrap:wrap} }
 </style>
 </head>
 <body>
@@ -484,8 +535,16 @@ footer a{color:var(--ink-2)}
 </div>
 
 <main>
+  <div class="vtabs" role="tablist" aria-label="Partner view">
+    <button type="button" role="tab" id="tab-track" data-view="track" aria-controls="track" aria-selected="true">Tracking</button>
+    <button type="button" role="tab" id="tab-analysis" data-view="analysis" aria-controls="analysis" aria-selected="false" tabindex="-1">Analysis</button>
+    <span class="vtabs-note">Filters above apply to both views</span>
+  </div>
+  <section id="track" role="tabpanel" aria-labelledby="tab-track"></section>
+  <section id="analysis" role="tabpanel" aria-labelledby="tab-analysis" hidden>
   <div class="kpis" id="kpis"></div>
   <div class="grid" id="grid"></div>
+  </section>
   <footer>
     <div>Capio International Pte Ltd &middot; Account Intelligence &middot; prepared for the sales team</div>
     <div id="foot-src"></div>
@@ -1882,9 +1941,10 @@ function renderBoot(failed, why){
 }
 
 function renderAll(){
-  if(NODATA()){ renderBoot(false); syncFilterButtons(); return; }
+  const trk = () => { if(typeof renderTrack === 'function') renderTrack(); };
+  if(NODATA()){ renderBoot(false); syncFilterButtons(); trk(); return; }
   document.body.classList.remove('booting');
-  renderKpis(); renderCards(); updateScount(); updateAdvUI(); syncFilterButtons();
+  renderKpis(); renderCards(); updateScount(); updateAdvUI(); syncFilterButtons(); trk();
 }
 
 /* theme: system -> light -> dark -> system */
@@ -2031,6 +2091,307 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) sync();
 liveEl().addEventListener('click', sync);
 setLive('syncing', 'Loading…');
 sync();
+</script>
+
+<script>
+/* ============================================================
+   Tracking tab — what the partner has done with its allocation.
+
+   Account rows come from the sheet through rows(), so the Industry / HQ /
+   Headcount / Advanced filters apply here exactly as on Analysis. Company size
+   uses the same headcount bands (HC_BANDS).
+
+   Follow-up fields (status, product interest, deal value, note) are entered by
+   hand by PBMs: replies sent from personal email can't be tracked, and this is
+   also what tells us which accounts are untouched and can be reallocated.
+
+   PROTOTYPE: every account starts with a deterministic sample follow-up so the
+   view isn't empty; edits and imports are kept in this browser (localStorage).
+   ============================================================ */
+const TRK = {
+  staleDays: 30,           // untouched this long after allocation = can be reallocated
+  pageSize: 25,
+  store: 'capio.followups.v1',
+  statuses: [
+    {k:'untouched',  l:'Untouched'},
+    {k:'contacted',  l:'Contacted'},
+    {k:'meeting',    l:'Meeting set'},
+    {k:'interested', l:'Interested'},
+    {k:'won',        l:'Won'},
+    {k:'lost',       l:'Lost'},
+  ],
+  products: ['None yet','AI PCs','Notebooks','Desktops','Workstations','Device-as-a-Service','Displays & accessories'],
+};
+const TS = { view:'track', status:'all', band:null, q:'', page:0, msg:'' };
+const DAY = 864e5;
+const MEETING_PLUS = new Set(['meeting','interested','won']);
+const OPEN_PIPE = new Set(['meeting','interested']);
+let FU_EDITS = {};
+try { FU_EDITS = JSON.parse(localStorage.getItem(TRK.store) || '{}') || {}; } catch(e){ FU_EDITS = {}; }
+function saveEdits(){ try { localStorage.setItem(TRK.store, JSON.stringify(FU_EDITS)); } catch(e){} }
+
+const fuKey = x => x.d || String(x.n).toLowerCase();
+function hash01(s){ let h = 2166136261; for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h>>>0) / 4294967296; }
+const DAY0 = Math.floor(Date.now() / DAY) * DAY;   // stable "today" so sample ages don't drift within a day
+function seedFU(x){
+  const k = fuKey(x), r = hash01(k), r2 = hash01(k+'#'), r3 = hash01(k+'$');
+  const lift = {P0:.12, P1:.08, P2:.04}[L.pri[x.pri]] || 0;    // higher tiers are further along
+  const v = Math.max(0, r - lift);
+  const st = v < .03 ? 'won' : v < .05 ? 'lost' : v < .10 ? 'interested' : v < .18 ? 'meeting' : v < .42 ? 'contacted' : 'untouched';
+  const deal = MEETING_PLUS.has(st);
+  return {
+    st,
+    prod: deal ? TRK.products[1 + Math.floor(r3*6)] : 'None yet',
+    val: deal ? Math.round((15 + r2*105)/5)*5 : null,           // $K
+    al: DAY0 - Math.round(8 + r2*62) * DAY,                     // allocated 8–70 days ago
+    upd: st === 'untouched' ? null : DAY0 - Math.round(1 + r3*25) * DAY,
+    note: '', rq: false, by: st === 'untouched' ? null : 'PBM',
+  };
+}
+function fu(x){ const e = FU_EDITS[fuKey(x)]; return e ? Object.assign(seedFU(x), e) : seedFU(x); }
+function setFU(x, patch, touch = true){
+  const k = fuKey(x);
+  FU_EDITS[k] = Object.assign({}, FU_EDITS[k] || {}, patch, touch ? {upd: Date.now(), by: 'PBM'} : {});
+  saveEdits();
+}
+const isStale = f => f.st === 'untouched' && (Date.now() - f.al) > TRK.staleDays * DAY;
+const daysAgo = t => Math.max(0, Math.floor((Date.now() - t) / DAY));
+const agoTxt = t => { const d = daysAgo(t); return d === 0 ? 'today' : d === 1 ? '1 day ago' : `${d} days ago`; };
+const money = k => k == null ? '—' : k >= 1000 ? `$${(k/1000).toFixed(2).replace(/\.?0+$/,'')}M` : `$${fmt(k)}K`;
+const stLabel = k => (TRK.statuses.find(s=>s.k===k) || {l:k}).l;
+const priOf = x => L.pri[x.pri] || 'Unranked';
+const bandOf = x => L.bnd[x.bnd] || 'Unknown';
+const PRI_RANK = {P0:0,P1:1,P2:2,P3:3,Unranked:4};
+
+function trkRows(){ return rows().map(x => ({x, f: fu(x)})); }
+function matchesStatus(r, s){
+  if(s === 'all') return true;
+  if(s === 'stale') return isStale(r.f);
+  return r.f.st === s;
+}
+function tableRows(all){
+  const q = TS.q.trim().toLowerCase();
+  return all
+    .filter(r => matchesStatus(r, TS.status))
+    .filter(r => !TS.band || bandOf(r.x) === TS.band)
+    .filter(r => !q || r.x.n.toLowerCase().includes(q) || (r.x.d||'').includes(q))
+    .sort((a,b) => (PRI_RANK[priOf(a.x)] - PRI_RANK[priOf(b.x)]) || a.x.n.localeCompare(b.x.n));
+}
+
+function trkKpis(all){
+  const n = all.length, c = f => all.filter(f).length;
+  const touched = c(r => r.f.st !== 'untouched');
+  const stale = c(r => isStale(r.f));
+  const meet = c(r => MEETING_PLUS.has(r.f.st));
+  const pipe = all.reduce((s,r) => s + (OPEN_PIPE.has(r.f.st) ? (r.f.val||0) : 0), 0);
+  const wonR = all.filter(r => r.f.st === 'won');
+  const wonV = wonR.reduce((s,r) => s + (r.f.val||0), 0);
+  const tiles = [
+    {l:'Accounts allocated', v:fmt(n), sub:'Accounts given to Capio in the current view'},
+    {l:'Touched', v:pct(touched,n), u:'%', cnt:`${fmt(touched)} accounts`,
+     sub: stale ? `<span class="trk-stale">${fmt(stale)} untouched for ${TRK.staleDays}+ days</span>` : 'No account untouched for long'},
+    {l:'Meetings', v:fmt(meet), cnt:`${pct(meet,n)}%`, sub:'Meeting set, interested or won'},
+    {l:'Open pipeline', v:money(pipe), sub:'Deal value where a meeting is set or interest is shown'},
+    {l:'Won', v:fmt(wonR.length), cnt:money(wonV), sub:'Marked won by the PBM after partner outreach'},
+  ];
+  return `<div class="kpis">${tiles.map(t => `<div class="kpi"><div class="k-lbl">${t.l}</div>`
+    + `<div class="k-val">${t.v}<span class="u">${t.u||''}</span>${t.cnt ? `<span class="k-cnt">${t.cnt}</span>` : ''}</div>`
+    + `<div class="k-sub">${t.sub}</div></div>`).join('')}</div>`;
+}
+
+function trkBands(all){
+  const bands = HC_BANDS.concat(all.some(r => bandOf(r.x) === 'Unknown') ? ['Unknown'] : []);
+  const stat = list => {
+    const n = list.length, t = list.filter(r=>r.f.st!=='untouched').length;
+    const stale = list.filter(r=>isStale(r.f)), req = stale.filter(r=>r.f.rq).length;
+    return {n, t, m:list.filter(r=>MEETING_PLUS.has(r.f.st)).length, w:list.filter(r=>r.f.st==='won').length, stale:stale.length, req};
+  };
+  const line = (label, s, isTotal) => {
+    const meter = `<span class="trk-meter" aria-hidden="true"><i style="width:${pct(s.t,s.n)}%"></i></span>`;
+    let act = '';
+    if(!isTotal){
+      act = !s.stale ? `<button type="button" class="trk-btn" disabled>Nothing to reallocate</button>`
+        : s.req === s.stale ? `<button type="button" class="trk-btn on" data-act="unrealloc" data-band="${esc(label)}">Requested · Undo</button>`
+        : `<button type="button" class="trk-btn" data-act="realloc" data-band="${esc(label)}">Request reallocation (${fmt(s.stale - s.req)})</button>`;
+    }
+    const name = isTotal ? 'All sizes'
+      : `<button type="button" class="trk-band" data-act="band" data-band="${esc(label)}" title="Show these accounts in Follow-ups">${esc(label)}</button>`;
+    return `<tr class="${isTotal?'trk-total':''}"><td>${name}</td><td class="num r">${fmt(s.n)}</td>`
+      + `<td class="num r">${fmt(s.t)} <span class="sub" style="display:inline">${pct(s.t,s.n)}%</span>${meter}</td>`
+      + `<td class="num r">${fmt(s.m)}</td><td class="num r">${fmt(s.w)}</td>`
+      + `<td class="num r${s.stale?' trk-stale':''}">${fmt(s.stale)}</td><td class="r">${act}</td></tr>`;
+  };
+  const body = bands.map(b => line(b, stat(all.filter(r=>bandOf(r.x)===b)))).join('') + line('', stat(all), true);
+  return `<div class="card"><div class="trk-head"><div class="grow"><div class="card-t">Allocated accounts by company size</div>`
+    + `<div class="card-d">Company headcount bands. "Untouched" means no PBM update ${TRK.staleDays}+ days after allocation, so the account can go back to the pool. Click a size to see its accounts.</div></div></div>`
+    + `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Company size</th><th class="r">Allocated</th><th class="r">Touched</th>`
+    + `<th class="r">Meetings</th><th class="r">Won</th><th class="r">Untouched ${TRK.staleDays}+ days</th><th class="r">Reallocation</th></tr></thead>`
+    + `<tbody>${body}</tbody></table></div></div>`;
+}
+
+function trkFollowups(all){
+  const chips = [{k:'all', l:'All'}, {k:'stale', l:`Untouched ${TRK.staleDays}+ days`}].concat(TRK.statuses);
+  const count = k => all.filter(r => matchesStatus(r, k) && (!TS.band || bandOf(r.x) === TS.band)).length;
+  const list = tableRows(all);
+  const pages = Math.max(1, Math.ceil(list.length / TRK.pageSize));
+  TS.page = Math.min(TS.page, pages - 1);
+  const view = list.slice(TS.page * TRK.pageSize, (TS.page + 1) * TRK.pageSize);
+  const opt = (vals, cur) => vals.map(v => `<option value="${esc(v.k ?? v)}"${(v.k ?? v) === cur ? ' selected' : ''}>${esc(v.l ?? v)}</option>`).join('');
+  const rowHtml = ({x, f}) => {
+    const k = esc(fuKey(x));
+    const last = f.upd ? `${agoTxt(f.upd)}${f.by ? ` · ${esc(f.by)}` : ''}`
+      : `<span class="${isStale(f)?'trk-stale':''}" title="Allocated ${agoTxt(f.al)}, no PBM update since">No update in ${daysAgo(f.al)} days</span>`;
+    return `<tr data-k="${k}">`
+      + `<td class="nm">${esc(x.n)}<div class="sub">${esc(x.d || 'no domain')}</div>${f.rq ? '<span class="trk-tag">Reallocation requested</span>' : ''}</td>`
+      + `<td class="dim">${esc(bandOf(x))}</td><td class="num">${esc(priOf(x))}</td>`
+      + `<td><select class="st st-${f.st}" data-f="st" aria-label="Status for ${esc(x.n)}">${opt(TRK.statuses, f.st)}</select></td>`
+      + `<td><select data-f="prod" aria-label="Product interest for ${esc(x.n)}">${opt(TRK.products, f.prod)}</select></td>`
+      + `<td><input class="trk-val" data-f="val" inputmode="decimal" value="${f.val ?? ''}" placeholder="$K" aria-label="Deal value in thousands of dollars for ${esc(x.n)}"></td>`
+      + `<td class="dim" style="white-space:nowrap">${last}</td>`
+      + `<td><input class="trk-note" data-f="note" value="${esc(f.note||'')}" placeholder="Add a note" aria-label="Note for ${esc(x.n)}"></td></tr>`;
+  };
+  const from = list.length ? TS.page * TRK.pageSize + 1 : 0, to = Math.min(list.length, (TS.page + 1) * TRK.pageSize);
+  return `<div class="card" id="trk-fu"><div class="trk-head"><div class="grow"><div class="card-t">Follow-ups</div>`
+    + `<div class="card-d">Updated by PBMs after each partner touch. Replies from personal email aren't tracked automatically, so record meeting status, product interest and deal value here.</div></div>`
+    + `<div class="trk-actions"><button type="button" class="trk-btn" data-act="import">Import CSV</button>`
+    + `<button type="button" class="trk-btn" data-act="export">Export CSV</button>`
+    + `<input type="file" id="trk-file" accept=".csv,text/csv" hidden></div></div>`
+    + `<div class="trk-tools" role="group" aria-label="Filter follow-ups">`
+    + chips.map(c => `<button type="button" class="trk-chip" data-act="status" data-s="${c.k}" aria-pressed="${TS.status===c.k}">${esc(c.l)}<span class="c">${fmt(count(c.k))}</span></button>`).join('')
+    + (TS.band ? `<button type="button" class="trk-chip clear" data-act="band-clear" aria-label="Remove company size filter ${esc(TS.band)}">Size: ${esc(TS.band)} ✕</button>` : '')
+    + `<input type="search" class="trk-search" id="trk-q" placeholder="Search accounts" value="${esc(TS.q)}" aria-label="Search accounts"></div>`
+    + (view.length
+      ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Account</th><th>Company size</th><th>Priority</th><th>Status</th>`
+        + `<th>Product interest</th><th class="r">Deal value</th><th>Last update</th><th>Note</th></tr></thead><tbody>${view.map(rowHtml).join('')}</tbody></table></div>`
+      : `<div class="empty" style="padding:28px">No accounts match these filters.</div>`)
+    + `<div class="trk-pager"><span>${fmt(from)}–${fmt(to)} of ${fmt(list.length)}</span>`
+    + `<button type="button" class="trk-btn" data-act="prev"${TS.page===0?' disabled':''}>Previous</button>`
+    + `<button type="button" class="trk-btn" data-act="next"${TS.page>=pages-1?' disabled':''}>Next</button></div>`
+    + `<div class="trk-msg" id="trk-msg" role="status" aria-live="polite">${esc(TS.msg)}</div></div>`;
+}
+
+function renderTrack(){
+  const box = $('#track'); if(!box) return;
+  if(NODATA()){ box.innerHTML = `<div class="card"><div class="empty" style="padding:28px">Loading portfolio…</div></div>`; return; }
+  /* keep focus on the same control across a re-render */
+  const a = document.activeElement, tr = a && a.closest && a.closest('#track tr[data-k]');
+  const keep = a && box.contains(a) ? {k: tr && tr.dataset.k, f: a.dataset.f, act: a.dataset.act, s: a.dataset.s, id: a.id} : null;
+  const all = trkRows();
+  box.innerHTML = trkKpis(all)
+    + `<div class="trk-demo">Prototype: follow-ups start with sample entries. Edits and imports are saved in this browser only.</div>`
+    + trkBands(all) + trkFollowups(all);
+  if(keep){
+    let t = null;
+    if(keep.id) t = document.getElementById(keep.id);
+    else if(keep.k && keep.f) t = box.querySelector(`tr[data-k="${CSS.escape(keep.k)}"] [data-f="${keep.f}"]`);
+    else if(keep.act) t = box.querySelector(`[data-act="${keep.act}"]${keep.s ? `[data-s="${keep.s}"]` : ''}`);
+    if(t && !t.disabled) t.focus();
+  }
+}
+
+function rowByKey(k){ return rows().find(x => fuKey(x) === k); }
+function bandStale(band){ return trkRows().filter(r => bandOf(r.x) === band && isStale(r.f)); }
+
+/* ---------------- CSV import / export ---------------- */
+const csvCell = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
+function exportCSV(){
+  const head = ['Account','Domain','Company size','Priority','Status','Product interest','Deal value (USD K)','Last update','Note','Reallocation requested'];
+  const lines = [head].concat(tableRows(trkRows()).map(({x,f}) => [x.n, x.d, bandOf(x), priOf(x), stLabel(f.st), f.prod,
+    f.val ?? '', f.upd ? new Date(f.upd).toISOString().slice(0,10) : '', f.note || '', f.rq ? 'Yes' : '']));
+  const blob = new Blob([lines.map(l => l.map(csvCell).join(',')).join('\n')], {type:'text/csv'});
+  const url = URL.createObjectURL(blob), link = document.createElement('a');
+  link.href = url; link.download = 'capio-follow-ups.csv'; document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  TS.msg = 'Exported the accounts in this view. Edit Status, Product interest, Deal value or Note, then import it back.';
+  renderTrack();
+}
+function importCSV(text){
+  const t = parseCSV(text).filter(r => r.some(c => String(c).trim()));
+  if(t.length < 2){ TS.msg = 'That file has no rows to import.'; return renderTrack(); }
+  const hdr = t[0].map(h => h.trim().toLowerCase());
+  const col = (...names) => hdr.findIndex(h => names.some(n => h === n || h.startsWith(n)));
+  const cDom = col('domain'), cAcc = col('account','company'), cSt = col('status'), cProd = col('product'),
+        cVal = col('deal value','value'), cNote = col('note');
+  if(cDom < 0 && cAcc < 0){ TS.msg = 'Import needs a Domain or Account column.'; return renderTrack(); }
+  const byDom = new Map(), byName = new Map();
+  rows().forEach(x => { if(x.d) byDom.set(x.d, x); byName.set(x.n.toLowerCase(), x); });
+  let ok = 0, miss = 0;
+  for(const r of t.slice(1)){
+    const x = (cDom >= 0 && byDom.get(String(r[cDom]||'').trim().toLowerCase())) || (cAcc >= 0 && byName.get(String(r[cAcc]||'').trim().toLowerCase()));
+    if(!x){ miss++; continue; }
+    const p = {};
+    if(cSt >= 0){ const s = String(r[cSt]||'').trim().toLowerCase(); const hit = TRK.statuses.find(z => z.k === s || z.l.toLowerCase() === s); if(hit) p.st = hit.k; }
+    if(cProd >= 0){ const s = String(r[cProd]||'').trim().toLowerCase(); const hit = TRK.products.find(z => z.toLowerCase() === s); if(hit) p.prod = hit; }
+    if(cVal >= 0){ const v = parseFloat(String(r[cVal]||'').replace(/[$,k\s]/gi,'')); p.val = Number.isFinite(v) ? v : null; }
+    if(cNote >= 0) p.note = String(r[cNote]||'').trim();
+    setFU(x, p); ok++;
+  }
+  TS.msg = `Imported ${fmt(ok)} account${ok===1?'':'s'}${miss ? ` · ${fmt(miss)} row${miss===1?'':'s'} not matched to an account in this view` : ''}.`;
+  renderTrack();
+}
+
+/* ---------------- events ---------------- */
+(function(){
+  const box = $('#track');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
+    const act = b.dataset.act; TS.msg = '';
+    if(act === 'status'){ TS.status = b.dataset.s; TS.page = 0; }
+    else if(act === 'band'){ TS.band = b.dataset.band; TS.page = 0; renderTrack(); $('#trk-fu').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    else if(act === 'band-clear'){ TS.band = null; TS.page = 0; }
+    else if(act === 'prev'){ TS.page = Math.max(0, TS.page - 1); }
+    else if(act === 'next'){ TS.page++; }
+    else if(act === 'realloc' || act === 'unrealloc'){
+      const list = bandStale(b.dataset.band), on = act === 'realloc';
+      list.forEach(r => setFU(r.x, {rq: on}, false));
+      TS.msg = on ? `Requested reallocation of ${fmt(list.length)} untouched ${b.dataset.band} account${list.length===1?'':'s'}. They go back to the pool in Command Center.`
+                  : `Cancelled the reallocation request for ${b.dataset.band}.`;
+    }
+    else if(act === 'import'){ $('#trk-file').click(); return; }
+    else if(act === 'export'){ exportCSV(); return; }
+    renderTrack();
+  });
+  box.addEventListener('change', e => {
+    const el = e.target;
+    if(el.id === 'trk-file'){ const file = el.files && el.files[0]; if(file) file.text().then(importCSV); return; }
+    const tr = el.closest('tr[data-k]'); if(!tr || !el.dataset.f) return;
+    const x = rowByKey(tr.dataset.k); if(!x) return;
+    const f = el.dataset.f;
+    let v = el.value;
+    if(f === 'val'){ const n = parseFloat(String(v).replace(/[$,k\s]/gi,'')); v = Number.isFinite(n) && n >= 0 ? n : null; }
+    const patch = {[f]: v};
+    if(f === 'st' && v !== 'untouched') patch.rq = false;   // a touched account is no longer up for reallocation
+    setFU(x, patch);
+    TS.msg = `Saved ${x.n}.`;
+    renderTrack();
+  });
+  let qt;
+  box.addEventListener('input', e => {
+    if(e.target.id !== 'trk-q') return;
+    clearTimeout(qt);
+    qt = setTimeout(() => { TS.q = e.target.value; TS.page = 0; renderTrack(); }, 160);
+  });
+
+  /* tabs: Tracking (default) / Analysis */
+  const tabs = $$('.vtabs [role="tab"]');
+  function show(view, focus){
+    TS.view = view;
+    tabs.forEach(t => { const on = t.dataset.view === view; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if(on && focus) t.focus(); });
+    $('#track').hidden = view !== 'track';
+    $('#analysis').hidden = view !== 'analysis';
+    /* charts measure their box, so redraw Analysis once it is visible */
+    if(view === 'analysis' && !NODATA()){ renderKpis(); renderCards(); }
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.dataset.view));
+    t.addEventListener('keydown', e => {
+      if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); show(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].dataset.view, true);
+    });
+  });
+  if(Q.get('view') === 'analysis') show('analysis');
+  renderTrack();
+})();
 </script>
 
 <script>
