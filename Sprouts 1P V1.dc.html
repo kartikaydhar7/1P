@@ -2204,7 +2204,7 @@
                       <span style="box-sizing:border-box;flex:0 0 128px;padding:0 10px;display:flex;align-items:center;gap:6px;min-width:0;">
                         <sc-if value="{{ r.allocOn }}" hint-placeholder-val="">
                           <span style="width:18px;height:18px;border-radius:5px;background:var(--surface);border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><span style="{{ r.allocLogo }}"></span></span>
-                          <span style="font:500 11px 'Pliant',sans-serif;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.allocName }}</span>
+                          <span style="display:flex;flex-direction:column;min-width:0;"><span style="font:500 11px 'Pliant',sans-serif;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.allocName }}</span><sc-if value="{{ r.hasMeta }}" hint-placeholder-val=""><span style="font:600 11px 'Pliant Mono';color:var(--text-secondary);white-space:nowrap;">{{ r.allocMeta }}</span></sc-if></span>
                         </sc-if>
                         <sc-if value="{{ r.unalloc }}" hint-placeholder-val="{{ true }}">
                           <span style="font:600 10px 'Pliant',sans-serif;color:var(--warning);background:var(--warning-soft);border-radius:999px;padding:3px 9px;">Unallocated</span>
@@ -2249,6 +2249,27 @@
                     </div>
                   </sc-for>
                 </div>
+                <div style="border-top:1px solid var(--border-soft);padding-top:13px;margin-bottom:14px;">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;"><span style="font:600 12px 'Pliant',sans-serif;color:var(--text);">Priority</span></div>
+                  <div role="radiogroup" aria-label="Priority" style="display:flex;gap:3px;background:var(--surface-soft);border-radius:10px;padding:3px;">
+                    <sc-for list="{{ ptPriOpts }}" as="pr" hint-placeholder-count="4">
+                      <button onClick="{{ pr.pick }}" role="radio" aria-checked="{{ pr.on }}" style="flex:1;border:none;cursor:pointer;background:{{ pr.bg }};color:{{ pr.col }};border-radius:8px;padding:7px 0;font:600 12px 'Pliant Mono';" style-hover="color:var(--text)">{{ pr.l }}</button>
+                    </sc-for>
+                  </div>
+                  <div style="font:400 11px 'Pliant',sans-serif;color:var(--text-muted);margin:5px 0 13px;">{{ ptPriHint }}</div>
+                  <label style="display:block;font:600 12px 'Pliant',sans-serif;color:var(--text);margin-bottom:6px;">Expected pipeline</label>
+                  <div style="display:flex;align-items:center;border:1px solid {{ ptPipeBd }};background:var(--surface-2);border-radius:9px;padding:0 11px;">
+                    <span style="font:500 13px 'Pliant Mono';color:var(--text-muted);">$</span>
+                    <input value="{{ ptPipeRaw }}" onChange="{{ onPtPipe }}" inputmode="decimal" placeholder="500K" aria-label="Expected pipeline in USD" style="flex:1;min-width:0;border:none;background:transparent;padding:9px 6px;font:500 13px 'Pliant Mono';color:var(--text);outline:none;">
+                  </div>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;">
+                    <sc-for list="{{ ptPipeChips }}" as="pc" hint-placeholder-count="4">
+                      <button onClick="{{ pc.pick }}" style="border:1px solid {{ pc.bd }};background:{{ pc.bg }};color:{{ pc.col }};cursor:pointer;border-radius:999px;padding:4px 10px;font:600 11px 'Pliant Mono';" style-hover="border-color:var(--accent-border)">{{ pc.l }}</button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ ptPipeErr }}" hint-placeholder-val=""><div style="font:500 11.5px 'Pliant',sans-serif;color:var(--negative);margin-top:6px;">{{ ptPipeErr }}</div></sc-if>
+                  <div style="font:400 11px 'Pliant',sans-serif;color:var(--text-muted);margin-top:6px;">{{ ptPipeHint }}</div>
+                </div>
                 <button onClick="{{ ptAssign }}" disabled="{{ ptAssignOff }}" style="width:100%;border:none;cursor:pointer;background:{{ ptAssignBg }};color:#fff;border-radius:999px;padding:10px;font:600 12.5px 'Pliant',sans-serif;">{{ ptAssignLbl }}</button>
                 <div style="display:flex;align-items:center;gap:10px;margin:12px 0;"><span style="flex:1;height:1px;background:var(--border-soft);"></span><span style="font:500 10px 'Pliant Mono';color:var(--text-muted);">or</span><span style="flex:1;height:1px;background:var(--border-soft);"></span></div>
                 <button onClick="{{ ptAuto }}" style="width:100%;border:1px solid var(--border-strong);background:var(--surface-2);cursor:pointer;border-radius:999px;padding:10px;font:600 12px 'Pliant',sans-serif;color:var(--text-2);" style-hover="border-color:var(--accent-border);color:var(--accent-hover)">Auto-distribute by capacity</button>
@@ -2284,46 +2305,48 @@
                 </span>
               </div>
               <div style="overflow-x:auto;">
-                <div style="min-width:956px;">
+                <div style="min-width:1040px;">
                   <div style="display:flex;align-items:center;height:34px;background:var(--canvas);font:600 9px 'Pliant Mono';letter-spacing:.06em;color:var(--text-secondary);border-bottom:1px solid var(--border);">
-                    <span style="box-sizing:border-box;flex:1;min-width:210px;padding:0 16px;">PARTNER</span>
-                    <span style="box-sizing:border-box;flex:0 0 84px;padding:0 8px;">STATUS</span>
-                    <span style="box-sizing:border-box;flex:0 0 96px;padding:0 8px;text-align:right;">PORTFOLIO</span>
-                    <span title="Share of each partner's accounts by employee size" style="box-sizing:border-box;flex:0 0 150px;padding:0 10px;">EMPLOYEE SIZE</span>
-                    <span style="box-sizing:border-box;flex:0 0 210px;padding:0 10px;">TIER MIX</span>
+                    <span style="box-sizing:border-box;flex:1;min-width:190px;padding:0 16px;">PARTNER</span>
+                    <span style="box-sizing:border-box;flex:0 0 96px;padding:0 8px;">STATUS</span>
+                    <span title="Accounts allocated to this partner" style="box-sizing:border-box;flex:0 0 92px;padding:0 8px;text-align:right;">ALLOCATED</span><span title="Credits used this quarter, out of the quota you set. HP pays." style="box-sizing:border-box;flex:0 0 116px;padding:0 10px;">CREDITS</span>
+                    <span title="Share of each partner's accounts by employee size" style="box-sizing:border-box;flex:0 0 140px;padding:0 10px;">EMPLOYEE SIZE</span>
+                    <span style="box-sizing:border-box;flex:0 0 150px;padding:0 10px;">TIER MIX</span>
                     <span title="P0 accounts in the portfolio, by the partner's own rules" style="box-sizing:border-box;flex:0 0 72px;padding:0 8px;text-align:right;">P0 ACCTS</span>
                     <sc-for list="{{ ptXHead }}" as="xh" hint-placeholder-count="0"><span title="{{ xh.tip }}" style="box-sizing:border-box;flex:0 0 {{ xh.w }};padding:0 8px;text-align:right;">{{ xh.l }}</span></sc-for>
                     <span style="box-sizing:border-box;flex:0 0 84px;padding:0 8px;text-align:right;">PIPELINE</span>
+                    <span style="box-sizing:border-box;flex:0 0 116px;padding:0 8px 0 12px;">LAST ACTIVITY</span>
                     <span style="box-sizing:border-box;flex:0 0 12px;"></span>
                   </div>
                   <sc-if value="{{ ptEmpFNote }}" hint-placeholder-val=""><div style="padding:7px 16px;font:400 11px 'Pliant',sans-serif;color:var(--accent-hover);background:var(--accent-soft);border-bottom:1px solid var(--border-soft);">{{ ptEmpFNote }}</div></sc-if>
                   <sc-for list="{{ ptRowsB }}" as="p" hint-placeholder-count="5">
                     <div onClick="{{ p.open }}" style="display:flex;align-items:center;height:56px;border-bottom:1px solid var(--border-soft);cursor:pointer;" style-hover="background:var(--surface-2);box-shadow:0 1px 2px rgba(24,23,30,.04), 0 8px 22px -10px rgba(24,23,30,.13)">
-                      <span style="box-sizing:border-box;flex:1;min-width:210px;padding:0 16px;display:flex;align-items:center;gap:10px;">
+                      <span style="box-sizing:border-box;flex:1;min-width:190px;padding:0 16px;display:flex;align-items:center;gap:10px;">
                         <span style="width:28px;height:28px;border-radius:8px;background:var(--surface);border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><span style="{{ p.logoSty18 }}"></span></span>
                         <span style="display:flex;flex-direction:column;min-width:0;"><span style="font:600 12.5px 'Pliant',sans-serif;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.name }}</span><span style="font:400 10px 'Pliant Mono';color:var(--text-muted);">{{ p.region }}</span></span>
                       </span>
-                      <span style="box-sizing:border-box;flex:0 0 84px;padding:0 8px;display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:{{ p.dotC }};flex:0 0 auto;"></span><span style="font:600 11.5px 'Pliant',sans-serif;color:{{ p.statusC }};white-space:nowrap;">{{ p.statusL }}</span></span>
-                      <span style="box-sizing:border-box;flex:0 0 96px;padding:0 8px;text-align:right;"><span style="font:600 12px 'Pliant Mono';color:var(--text);">{{ p.pfAcc }}</span><span style="display:block;font:400 9.5px 'Pliant Mono';color:var(--text-muted);">{{ p.pfCon }}</span></span>
-                      <span style="box-sizing:border-box;flex:0 0 150px;padding:0 10px;">
+                      <span style="box-sizing:border-box;flex:0 0 96px;padding:0 8px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;"><span style="display:inline-block;background:{{ p.stBg }};color:{{ p.stC }};border-radius:999px;padding:2px 8px;font:600 11px 'Pliant',sans-serif;white-space:nowrap;">{{ p.stL }}</span><sc-if value="{{ p.hasHealth }}" hint-placeholder-val=""><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:{{ p.dotC }};flex:0 0 auto;"></span><span style="font:500 11px 'Pliant',sans-serif;color:{{ p.statusC }};white-space:nowrap;">{{ p.statusL }}</span></span></sc-if></span>
+                      <span style="box-sizing:border-box;flex:0 0 92px;padding:0 8px;text-align:right;"><span style="font:600 12px 'Pliant Mono';color:var(--text);">{{ p.allocN }}</span><span style="display:block;font:400 11px 'Pliant',sans-serif;color:var(--text-muted);white-space:nowrap;">{{ p.allocSub }}</span></span><span title="{{ p.credTip }}" style="box-sizing:border-box;flex:0 0 116px;padding:0 10px;"><span style="display:block;font:600 11.5px 'Pliant Mono';color:var(--text);white-space:nowrap;">{{ p.credTxt }}</span><span style="display:block;width:96px;height:5px;border-radius:3px;background:var(--surface-soft);overflow:hidden;margin-top:5px;"><span style="display:block;height:100%;width:{{ p.credW }};background:{{ p.credC }};"></span></span></span>
+                      <span style="box-sizing:border-box;flex:0 0 140px;padding:0 10px;">
                         <sc-if value="{{ p.hasEmp }}" hint-placeholder-val="">
-                          <span style="display:flex;width:130px;height:7px;border-radius:4px;background:var(--surface-soft);overflow:hidden;"><sc-for list="{{ p.emp }}" as="es" hint-placeholder-count="4"><span title="{{ es.tip }}" style="display:block;height:100%;width:{{ es.w }};background:{{ es.c }};opacity:{{ es.op }};"></span></sc-for></span>
+                          <span style="display:flex;width:120px;height:7px;border-radius:4px;background:var(--surface-soft);overflow:hidden;"><sc-for list="{{ p.emp }}" as="es" hint-placeholder-count="4"><span title="{{ es.tip }}" style="display:block;height:100%;width:{{ es.w }};background:{{ es.c }};opacity:{{ es.op }};"></span></sc-for></span>
                           <span style="display:block;font:400 9px 'Pliant Mono';color:{{ p.empLblC }};margin-top:4px;white-space:nowrap;">{{ p.empLbl }}</span>
                         </sc-if>
-                        <sc-if value="{{ p.noEmp }}" hint-placeholder-val="{{ true }}"><span style="display:block;width:130px;height:7px;border-radius:4px;background:var(--surface-soft);"></span></sc-if>
+                        <sc-if value="{{ p.noEmp }}" hint-placeholder-val="{{ true }}"><span style="display:block;width:120px;height:7px;border-radius:4px;background:var(--surface-soft);"></span></sc-if>
                       </span>
-                      <span style="box-sizing:border-box;flex:0 0 210px;padding:0 10px;">
+                      <span style="box-sizing:border-box;flex:0 0 150px;padding:0 10px;">
                         <sc-if value="{{ p.hasLive }}" hint-placeholder-val="">
-                          <span style="display:flex;width:188px;height:7px;border-radius:4px;background:var(--surface-soft);overflow:hidden;"><sc-for list="{{ p.tierSegs }}" as="ts" hint-placeholder-count="0"><span title="{{ ts.tip }}" style="display:block;height:100%;width:{{ ts.w }};background:{{ ts.c }};"></span></sc-for></span>
+                          <span style="display:flex;width:130px;height:7px;border-radius:4px;background:var(--surface-soft);overflow:hidden;"><sc-for list="{{ p.tierSegs }}" as="ts" hint-placeholder-count="0"><span title="{{ ts.tip }}" style="display:block;height:100%;width:{{ ts.w }};background:{{ ts.c }};"></span></sc-for></span>
                           <span style="display:block;font:400 9px 'Pliant Mono';color:var(--text-muted);margin-top:4px;">{{ p.tierLbl }}</span>
                         </sc-if>
                         <sc-if value="{{ p.noLive }}" hint-placeholder-val="{{ true }}">
-                          <span style="display:block;width:188px;height:7px;border-radius:4px;background:var(--surface-soft);"></span>
+                          <span style="display:block;width:130px;height:7px;border-radius:4px;background:var(--surface-soft);"></span>
                         </sc-if>
                       </span>
                       <span style="box-sizing:border-box;flex:0 0 72px;padding:0 8px;text-align:right;font:600 12px 'Pliant Mono';color:var(--accent-hover);">{{ p.p0n }}</span>
                       <sc-for list="{{ p.xCells }}" as="xc" hint-placeholder-count="0"><span style="box-sizing:border-box;flex:0 0 {{ xc.w }};padding:0 8px;text-align:right;font:500 12px 'Pliant Mono';color:var(--text);">{{ xc.v }}</span></sc-for>
                       <span style="box-sizing:border-box;flex:0 0 84px;padding:0 8px;text-align:right;font:600 12px 'Pliant Mono';color:var(--text);">{{ p.pipe }}</span>
+                      <span style="box-sizing:border-box;flex:0 0 116px;padding:0 8px 0 12px;font:400 12px 'Pliant',sans-serif;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.lastAct }}</span>
                       <span style="box-sizing:border-box;flex:0 0 12px;"></span>
                     </div>
                   </sc-for>
@@ -2390,6 +2413,8 @@
                       <span style="box-sizing:border-box;flex:0 0 190px;padding:0 16px;">ACCOUNT</span>
                       <span style="box-sizing:border-box;flex:0 0 84px;padding:0 10px;">ICP FIT</span>
                       <span style="box-sizing:border-box;flex:1;min-width:0;padding:0 10px;">TOP SIGNAL</span>
+                      <span style="box-sizing:border-box;flex:0 0 66px;padding:0 10px;">PRIORITY</span>
+                      <span title="Expected pipeline you set when assigning" style="box-sizing:border-box;flex:0 0 80px;padding:0 10px;text-align:right;">PIPELINE</span>
                       <span style="box-sizing:border-box;flex:0 0 86px;padding:0 10px;">STATE</span>
                       <span style="box-sizing:border-box;flex:0 0 16px;"></span>
                     </div>
@@ -2401,6 +2426,8 @@
                         </span>
                         <span style="box-sizing:border-box;flex:0 0 84px;padding:0 10px;"><span style="font:500 12px 'Pliant Mono';color:var(--text);">{{ r.fit }}</span><span style="display:block;width:48px;height:4px;border-radius:2px;background:var(--surface-soft);margin-top:4px;overflow:hidden;"><span style="display:block;height:100%;width:{{ r.fitW }};background:{{ r.fitC }};"></span></span></span>
                         <span style="box-sizing:border-box;flex:1;min-width:0;padding:0 10px;display:flex;align-items:center;gap:7px;"><span style="width:7px;height:7px;border-radius:50%;background:{{ r.sigColor }};flex:0 0 auto;"></span><span style="font:400 12px 'Pliant',sans-serif;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.signal }}</span></span>
+                        <span style="box-sizing:border-box;flex:0 0 66px;padding:0 10px;"><span style="font:600 11px 'Pliant Mono';color:{{ r.priC }};background:{{ r.priBg }};border-radius:5px;padding:2px 7px;">{{ r.pri }}</span></span>
+                        <span style="box-sizing:border-box;flex:0 0 80px;padding:0 10px;text-align:right;font:600 12px 'Pliant Mono';color:var(--text);">{{ r.pipeV }}</span>
                         <span style="box-sizing:border-box;flex:0 0 86px;padding:0 10px;"><span style="font:600 10px 'Pliant',sans-serif;color:{{ r.stateC }};background:{{ r.stateB }};border-radius:6px;padding:3px 8px;white-space:nowrap;">{{ r.stateL }}</span></span>
                         <span style="box-sizing:border-box;flex:0 0 16px;"></span>
                       </div>
@@ -2461,6 +2488,20 @@
                 </div>
               </div>
             </sc-if>
+          </sc-if>
+
+          <sc-if value="{{ ptIsApprovals }}" hint-placeholder-val="">
+            <div style="border:none;background:var(--surface);border-radius:14px;box-shadow:0 1px 3px rgba(24,23,30,.05), 0 12px 44px -10px rgba(24,23,30,.13);overflow:hidden;">
+              <div style="display:flex;align-items:baseline;gap:10px;padding:15px 18px;border-bottom:1px solid var(--border-soft);">
+                <span style="font:600 14px 'Pliant',sans-serif;color:var(--text);">Approvals</span>
+                <span style="font:400 12px 'Pliant',sans-serif;color:var(--text-secondary);">Accounts partners import and credit top-ups they request</span>
+              </div>
+              <div style="padding:48px 24px 52px;text-align:center;">
+                
+                <div style="font:600 14px 'Pliant',sans-serif;color:var(--text);margin-bottom:5px;">Nothing waiting for you</div>
+                <p style="font:400 12.5px/1.6 'Pliant',sans-serif;color:var(--text-secondary);margin:0 auto;max-width:46ch;">When a partner with discovery set to "needs my approval" imports accounts, or asks for more credits, the request shows up here.</p>
+              </div>
+            </div>
           </sc-if>
 
           <sc-if value="{{ ptIsReporting }}" hint-placeholder-val="">
@@ -2569,32 +2610,156 @@
         </sc-if>
 
         <sc-if value="{{ ptAddOpen }}" hint-placeholder-val="">
-          <div onClick="{{ ptCloseAdd }}" style="position:fixed;inset:0;background:rgba(25,24,32,.36);z-index:140;display:flex;align-items:center;justify-content:center;">
-            <div onClick="{{ stop }}" style="width:420px;background:var(--surface);border-radius:16px;box-shadow:0 32px 80px -32px rgba(25,24,32,.5);padding:22px;">
-              <div style="font:600 16px 'Pliant',sans-serif;letter-spacing:-0.01em;color:var(--text);margin-bottom:4px;">Add partner</div>
-              <p style="font:400 12px/1.6 'Pliant',sans-serif;color:var(--text-secondary);margin:0 0 16px;">They get an invite to the partner workspace: only the accounts you assign, nothing else.</p>
-              <div style="margin-bottom:12px;">
-                <div style="font:600 9px 'Pliant Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px;">Partner name</div>
-                <input value="{{ ptDName }}" onChange="{{ onPtDName }}" placeholder="e.g. Meridian Systems" style="width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:9px 11px;font:400 13px 'Pliant',sans-serif;color:var(--text);outline:none;">
-              </div>
-              <div style="margin-bottom:12px;">
-                <div style="font:600 9px 'Pliant Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px;">Contact email</div>
-                <input value="{{ ptDEmail }}" onChange="{{ onPtDEmail }}" placeholder="ops@partner.com" style="width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:9px 11px;font:400 13px 'Pliant',sans-serif;color:var(--text);outline:none;">
-              </div>
-              <div style="display:flex;gap:10px;margin-bottom:18px;">
-                <div style="flex:1;">
-                  <div style="font:600 9px 'Pliant Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px;">Region</div>
-                  <select value="{{ ptDRegion }}" onChange="{{ onPtDRegion }}" style="width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:9px 8px;font:400 13px 'Pliant',sans-serif;color:var(--text);outline:none;"><option>West</option><option>Central</option><option>East</option><option>South</option><option>Northeast</option><option>EMEA</option><option>APAC</option></select>
+          <div onClick="{{ ptWzCancel }}" style="position:fixed;inset:0;background:rgba(25,24,32,.36);z-index:140;display:flex;align-items:center;justify-content:center;padding:16px;">
+            <div onClick="{{ stop }}" style="position:relative;width:580px;max-width:100%;max-height:calc(var(--vh,100vh) - 32px);display:flex;flex-direction:column;background:var(--surface);border-radius:16px;box-shadow:0 32px 80px -32px rgba(25,24,32,.5);overflow:hidden;">
+              <div style="padding:22px 24px 0;flex:0 0 auto;">
+                <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px;">
+                  <span style="font:600 16px 'Pliant',sans-serif;letter-spacing:-0.01em;color:var(--text);">Add partner</span>
+                  <span style="font:600 11px 'Pliant Mono';color:var(--text-muted);">Step {{ ptStepN }} of 5</span>
                 </div>
-                <div style="flex:1;">
-                  <div style="font:600 9px 'Pliant Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px;">Capacity</div>
-                  <input value="{{ ptDCap }}" onChange="{{ onPtDCap }}" type="number" min="1" style="width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:9px 11px;font:500 13px 'Pliant Mono';color:var(--text);outline:none;">
+                <p style="font:400 12.5px/1.6 'Pliant',sans-serif;color:var(--text-secondary);margin:0 0 16px;">Sending the invite creates a workspace for the partner. They only see the accounts you assign and the features you turn on.</p>
+                <div style="display:flex;gap:4px;padding-bottom:14px;border-bottom:1px solid var(--border-soft);">
+                  <sc-for list="{{ ptSteps }}" as="st" hint-placeholder-count="5">
+                    <button onClick="{{ st.go }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:7px;border:none;background:transparent;padding:4px 2px;cursor:{{ st.cur }};text-align:left;">
+                      <span style="width:22px;height:22px;border-radius:50%;background:{{ st.dotBg }};color:{{ st.dotC }};display:flex;align-items:center;justify-content:center;flex:0 0 auto;font:600 11px 'Pliant Mono';">
+                        <sc-if value="{{ st.done }}" hint-placeholder-val=""><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"></path></svg></sc-if>
+                        <sc-if value="{{ st.notDone }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if>
+                      </span>
+                      <span style="font:600 11.5px 'Pliant',sans-serif;color:{{ st.lblC }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ st.l }}</span>
+                    </button>
+                  </sc-for>
                 </div>
               </div>
-              <div style="display:flex;gap:10px;justify-content:flex-end;">
-                <button onClick="{{ ptCloseAdd }}" style="border:1px solid var(--border-strong);background:var(--surface-2);cursor:pointer;border-radius:999px;padding:9px 16px;font:600 12px 'Pliant',sans-serif;color:var(--text-2);" style-hover="border-color:var(--accent-border)">Cancel</button>
-                <button onClick="{{ ptCreate }}" disabled="{{ ptCreateOff }}" style="border:none;cursor:pointer;background:{{ ptCreateBg }};color:#fff;border-radius:999px;padding:9px 18px;font:600 12px 'Pliant',sans-serif;">Add partner</button>
+
+              <div style="flex:1 1 auto;overflow-y:auto;padding:18px 24px 20px;min-height:340px;">
+                <sc-if value="{{ ptS1 }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-bottom:14px;">
+                    <label style="display:block;font:600 11px 'Pliant',sans-serif;color:var(--text-2);margin-bottom:6px;">Partner name <span style="color:var(--negative);">*</span></label>
+                    <input value="{{ ptDName }}" onChange="{{ onPtDName }}" placeholder="e.g. Nemo Inc" style="width:100%;box-sizing:border-box;border:1px solid {{ ptNameBd }};background:var(--surface-2);border-radius:9px;padding:10px 12px;font:400 13.5px 'Pliant',sans-serif;color:var(--text);outline:none;">
+                    <sc-if value="{{ ptErrName }}" hint-placeholder-val=""><div style="font:500 12px 'Pliant',sans-serif;color:var(--negative);margin-top:5px;">{{ ptErrName }}</div></sc-if>
+                  </div>
+                  <div style="margin-bottom:14px;">
+                    <label style="display:block;font:600 11px 'Pliant',sans-serif;color:var(--text-2);margin-bottom:6px;">Contact name</label>
+                    <input value="{{ ptDContact }}" onChange="{{ onPtDContact }}" placeholder="Who runs the partnership on their side" style="width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:10px 12px;font:400 13.5px 'Pliant',sans-serif;color:var(--text);outline:none;">
+                  </div>
+                  <div style="margin-bottom:14px;">
+                    <label style="display:block;font:600 11px 'Pliant',sans-serif;color:var(--text-2);margin-bottom:6px;">Contact email <span style="color:var(--negative);">*</span></label>
+                    <input value="{{ ptDEmail }}" onChange="{{ onPtDEmail }}" type="email" placeholder="admin@nemo.inc" style="width:100%;box-sizing:border-box;border:1px solid {{ ptEmailBd }};background:var(--surface-2);border-radius:9px;padding:10px 12px;font:400 13.5px 'Pliant',sans-serif;color:var(--text);outline:none;">
+                    <sc-if value="{{ ptErrEmail }}" hint-placeholder-val=""><div style="font:500 12px 'Pliant',sans-serif;color:var(--negative);margin-top:5px;">{{ ptErrEmail }}</div></sc-if>
+                    <div style="font:400 11.5px 'Pliant',sans-serif;color:var(--text-muted);margin-top:5px;">The invite goes to this address.</div>
+                  </div>
+                  <div>
+                    <label style="display:block;font:600 11px 'Pliant',sans-serif;color:var(--text-2);margin-bottom:6px;">Region</label>
+                    <select value="{{ ptDRegion }}" onChange="{{ onPtDRegion }}" style="width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:10px 10px;font:400 13.5px 'Pliant',sans-serif;color:var(--text);outline:none;"><option>APAC</option><option>EMEA</option><option>West</option><option>Central</option><option>East</option><option>South</option><option>Northeast</option></select>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ ptS2 }}" hint-placeholder-val="">
+                  <div style="font:600 12.5px 'Pliant',sans-serif;color:var(--text);margin-bottom:3px;">Discovery</div>
+                  <div style="font:400 12px 'Pliant',sans-serif;color:var(--text-secondary);margin-bottom:10px;">Can the partner find and add accounts on their own?</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+                    <sc-for list="{{ ptDisc }}" as="o" hint-placeholder-count="3">
+                      <button onClick="{{ o.pick }}" style="display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;border:1px solid {{ o.bd }};background:{{ o.bg }};border-radius:11px;padding:11px 13px;cursor:pointer;" style-hover="border-color:var(--accent-border)">
+                        <span style="width:16px;height:16px;border-radius:50%;border:1.5px solid {{ o.ring }};display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px;background:var(--surface);"><sc-if value="{{ o.on }}" hint-placeholder-val=""><span style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;"></span></sc-if></span>
+                        <span style="min-width:0;"><span style="display:block;font:600 12.5px 'Pliant',sans-serif;color:var(--text);">{{ o.l }}</span><span style="display:block;font:400 12px 'Pliant',sans-serif;color:var(--text-secondary);margin-top:2px;">{{ o.h }}</span></span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <div style="font:600 12.5px 'Pliant',sans-serif;color:var(--text);margin-bottom:8px;">Features</div>
+                  <div style="border:1px solid var(--border);border-radius:11px;overflow:hidden;">
+                    <sc-for list="{{ ptToggles }}" as="tg" hint-placeholder-count="3">
+                      <button onClick="{{ tg.flip }}" role="switch" aria-checked="{{ tg.on }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;border-bottom:1px solid var(--border-soft);background:var(--surface);padding:12px 13px;cursor:pointer;" style-hover="background:var(--surface-2)">
+                        <span style="flex:1;min-width:0;"><span style="display:block;font:600 12.5px 'Pliant',sans-serif;color:var(--text);">{{ tg.l }}</span><span style="display:block;font:400 12px 'Pliant',sans-serif;color:var(--text-secondary);margin-top:2px;">{{ tg.h }}</span></span>
+                        <span style="font:600 11px 'Pliant Mono';color:var(--text-muted);flex:0 0 auto;">{{ tg.stateL }}</span>
+                        <span style="position:relative;width:36px;height:20px;border-radius:999px;background:{{ tg.trackBg }};flex:0 0 auto;transition:background .15s;"><span style="position:absolute;top:2px;left:{{ tg.knobX }};width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s;"></span></span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ ptS3 }}" hint-placeholder-val="">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:3px;">
+                    <span style="font:600 12.5px 'Pliant',sans-serif;color:var(--text);">Quarterly credit quota</span>
+                    <span style="font:600 11px 'Pliant Mono';color:var(--text-secondary);">{{ ptPeriod }}</span>
+                  </div>
+                  <div style="font:400 12px 'Pliant',sans-serif;color:var(--text-secondary);margin-bottom:14px;">How much the partner can use this quarter. The quota resets each quarter.</div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+                    <div>
+                      <label style="display:block;font:600 11px 'Pliant',sans-serif;color:var(--text-2);margin-bottom:6px;">Accounts</label>
+                      <input value="{{ ptDQAcc }}" onChange="{{ onPtDQAcc }}" type="number" min="0" step="10" style="width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:10px 12px;font:500 13.5px 'Pliant Mono';color:var(--text);outline:none;">
+                    </div>
+                    <div>
+                      <label style="display:block;font:600 11px 'Pliant',sans-serif;color:var(--text-2);margin-bottom:6px;">Emails</label>
+                      <input value="{{ ptDQEm }}" onChange="{{ onPtDQEm }}" type="number" min="0" step="50" style="width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:10px 12px;font:500 13.5px 'Pliant Mono';color:var(--text);outline:none;">
+                    </div>
+                    <div>
+                      <label style="display:block;font:600 11px 'Pliant',sans-serif;color:var(--text-2);margin-bottom:6px;">Phones</label>
+                      <input value="{{ ptDQPh }}" onChange="{{ onPtDQPh }}" type="number" min="0" step="10" style="width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);border-radius:9px;padding:10px 12px;font:500 13.5px 'Pliant Mono';color:var(--text);outline:none;">
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:9px;align-items:flex-start;background:var(--surface-2);border-radius:10px;padding:11px 13px;font:400 12px/1.55 'Pliant',sans-serif;color:var(--text-2);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:0 0 auto;margin-top:2px;color:var(--text-muted);"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+                    <span>Billed to HP. The partner must request a top-up beyond this.</span>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ ptS4 }}" hint-placeholder-val="">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:3px;">
+                    <span style="font:600 12.5px 'Pliant',sans-serif;color:var(--text);">Fields the partner must fill in</span>
+                    <button onClick="{{ ptManageFields }}" style="border:none;background:transparent;cursor:pointer;padding:0;font:600 12px 'Pliant',sans-serif;color:var(--accent-hover);" style-hover="text-decoration:underline">Manage fields</button>
+                  </div>
+                  <div style="font:400 12px 'Pliant',sans-serif;color:var(--text-secondary);margin-bottom:12px;">The partner updates these on every account you assign, so you can track progress. {{ ptFieldsCount }}.</div>
+                  <div style="border:1px solid var(--border);border-radius:11px;overflow:hidden;">
+                    <sc-for list="{{ ptFieldItems }}" as="fi" hint-placeholder-count="3">
+                      <button onClick="{{ fi.flip }}" role="checkbox" aria-checked="{{ fi.on }}" style="display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;border:none;border-bottom:1px solid var(--border-soft);background:var(--surface);padding:12px 13px;cursor:pointer;" style-hover="background:var(--surface-2)">
+                        <span style="width:16px;height:16px;border-radius:4px;background:{{ fi.boxBg }};border:1.5px solid {{ fi.boxBd }};flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin-top:1px;"><sc-if value="{{ fi.on }}" hint-placeholder-val=""><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"></path></svg></sc-if></span>
+                        <span style="min-width:0;"><span style="display:block;font:600 12.5px 'Pliant',sans-serif;color:var(--text);">{{ fi.l }}</span><span style="display:block;font:400 12px 'Pliant',sans-serif;color:var(--text-secondary);margin-top:2px;">{{ fi.sub }}</span></span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ ptS5 }}" hint-placeholder-val="">
+                  <div style="font:400 12.5px 'Pliant',sans-serif;color:var(--text-secondary);margin-bottom:12px;">Check the details, then send the invite. You can change any of this later.</div>
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <sc-for list="{{ ptRv }}" as="rv" hint-placeholder-count="4">
+                      <div style="border:1px solid var(--border);border-radius:11px;padding:11px 14px 9px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                          <span style="font:600 12.5px 'Pliant',sans-serif;color:var(--text);">{{ rv.t }}</span>
+                          <button onClick="{{ rv.edit }}" style="border:none;background:transparent;cursor:pointer;padding:2px 0;font:600 12px 'Pliant',sans-serif;color:var(--accent-hover);" style-hover="text-decoration:underline">Edit</button>
+                        </div>
+                        <sc-for list="{{ rv.rows }}" as="rr" hint-placeholder-count="3">
+                          <div style="display:flex;gap:12px;padding:3px 0;font:400 12.5px 'Pliant',sans-serif;">
+                            <span style="flex:0 0 140px;color:var(--text-secondary);">{{ rr.k }}</span>
+                            <span style="flex:1;min-width:0;color:var(--text);overflow-wrap:anywhere;">{{ rr.v }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
               </div>
+
+              <div style="display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--border-soft);flex:0 0 auto;">
+                <button onClick="{{ ptWzCancel }}" style="border:none;background:transparent;cursor:pointer;padding:9px 4px;font:600 12.5px 'Pliant',sans-serif;color:var(--text-secondary);" style-hover="color:var(--text)">Cancel</button>
+                <span style="flex:1;"></span>
+                <sc-if value="{{ ptWzHasBack }}" hint-placeholder-val=""><button onClick="{{ ptWzBack }}" style="border:1px solid var(--border-strong);background:var(--surface-2);cursor:pointer;border-radius:999px;padding:9px 16px;font:600 12.5px 'Pliant',sans-serif;color:var(--text-2);" style-hover="border-color:var(--accent-border)">Back</button></sc-if>
+                <sc-if value="{{ ptWzNotLast }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ptWzNext }}" style="border:none;cursor:pointer;background:var(--accent);color:#fff;border-radius:999px;padding:9px 20px;font:600 12.5px 'Pliant',sans-serif;" style-hover="background:var(--accent-hover)">Next</button></sc-if>
+                <sc-if value="{{ ptWzLast }}" hint-placeholder-val=""><button onClick="{{ ptWzSend }}" style="display:inline-flex;align-items:center;gap:7px;border:none;cursor:pointer;background:var(--accent);color:#fff;border-radius:999px;padding:9px 20px;font:600 12.5px 'Pliant',sans-serif;" style-hover="background:var(--accent-hover)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>Send invite</button></sc-if>
+              </div>
+
+              <sc-if value="{{ ptCancelAsk }}" hint-placeholder-val="">
+                <div style="position:absolute;inset:0;background:rgba(25,24,32,.28);display:flex;align-items:center;justify-content:center;padding:20px;">
+                  <div role="alertdialog" style="width:340px;max-width:100%;background:var(--surface);border-radius:14px;box-shadow:0 24px 60px -20px rgba(25,24,32,.5);padding:18px 20px;">
+                    <div style="font:600 14px 'Pliant',sans-serif;color:var(--text);margin-bottom:5px;">Discard this partner?</div>
+                    <p style="font:400 12.5px/1.55 'Pliant',sans-serif;color:var(--text-secondary);margin:0 0 16px;">What you've entered will be lost and no invite will be sent.</p>
+                    <div style="display:flex;justify-content:flex-end;gap:8px;">
+                      <button onClick="{{ ptWzKeep }}" style="border:1px solid var(--border-strong);background:var(--surface-2);cursor:pointer;border-radius:999px;padding:8px 15px;font:600 12.5px 'Pliant',sans-serif;color:var(--text-2);">Keep editing</button>
+                      <button onClick="{{ ptWzDiscard }}" style="border:none;cursor:pointer;background:var(--negative);color:#fff;border-radius:999px;padding:8px 15px;font:600 12.5px 'Pliant',sans-serif;">Discard</button>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
             </div>
           </div>
         </sc-if>
@@ -17114,6 +17279,7 @@
 <template id="__bundler_thumbnail"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="var(--accent)"></rect><path d="M50 28 L56 44 L72 50 L56 56 L50 72 L44 56 L28 50 L44 44 Z" fill="var(--surface-2)"></path></svg></template></x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;agentName&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Savant&quot;,&quot;Cortex&quot;,&quot;Aria&quot;],&quot;default&quot;:&quot;Savant&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;scheduleDefault&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
+  ptUsd(n) { return n >= 1e6 ? '$' + (Math.round(n / 1e5) / 10) + 'M' : n >= 1e3 ? '$' + Math.round(n / 1e3) + 'K' : '$' + n; }
   ptBase() {
     return [
       { id:'cap', name:'Capio International', region:'EMEA', domain:'capio.com', email:'partners@capio.com', tier:'Gold', cap:14, ttft:'3.4h', accept:94, working:6, won:5, pipe:480, rev:210, avgDeal:42, win:45, lastActive:'2h ago', logins30:41, certs:'4 of 6', qbr:'12 Sep', trend:[55,70,85,80,95,95], credU:820, credCap:1200, sheet:'https://docs.google.com/spreadsheets/d/1MJHjM6ubBba_ZHXBk8jsYqLdcixdOBrgxvH8AdZWZYI/edit', dash:'https://capio-dashboard.vercel.app', dashName:'Capio International Account Intelligence', dashEmbed:'assets/capio-dashboard.html?embed=1&sheet=1MJHjM6ubBba_ZHXBk8jsYqLdcixdOBrgxvH8AdZWZYI', logo:'assets/capio-mark.png' },
@@ -17121,7 +17287,20 @@ class Component extends DCLogic {
       { id:'sh', name:'StarHub', region:'APAC', domain:'starhub.com', email:'gtm@starhub.com', tier:'Silver', cap:10, ttft:'6.7h', accept:79, working:2, won:1, pipe:120, rev:45, avgDeal:26, win:33, lastActive:'3d ago', logins30:12, certs:'1 of 3', qbr:'19 Sep', trend:[15,20,25,20,25,15], credU:300, credCap:500, sheet:'https://docs.google.com/spreadsheets/d/1Zj6giFp1XPILuewS_n_hy_YlpgdFipAdISN0GtWB67g/edit', dash:'https://star-hub-dashboard.vercel.app', dashName:'StarHub Account Intelligence', dashEmbed:'assets/starhub-dashboard.html?embed=1&sheet=1Zj6giFp1XPILuewS_n_hy_YlpgdFipAdISN0GtWB67g', logo:'assets/starhub-mark.png' },
       { id:'ny', name:'Nanyang Technologies', region:'APAC', domain:'nanyang.tech', email:'team@nanyang.tech', tier:'Registered', cap:10, ttft:'9.6h', accept:71, working:3, won:1, pipe:150, rev:60, avgDeal:30, win:25, lastActive:'6d ago', logins30:7, certs:'1 of 4', qbr:'Overdue', trend:[30,25,35,20,25,15], credU:610, credCap:700, sheet:'https://docs.google.com/spreadsheets/d/1TtZr3L_sDqU16oIBiJXWi6fhMHRVVZ9py-CjKU8ap9k/edit', dash:'https://nanyang-one.vercel.app', dashName:'Nanyang Tech Account Intelligence', dashEmbed:'assets/nanyang-dashboard.html?embed=1&sheet=1TtZr3L_sDqU16oIBiJXWi6fhMHRVVZ9py-CjKU8ap9k', logo:'assets/nanyang-mark.png' },
       { id:'ncs', name:'NCS Group', region:'APAC', domain:'ncs.co', email:'alliances@ncs.co', tier:'Gold', cap:16, ttft:'2.8h', accept:91, working:5, won:4, pipe:420, rev:185, avgDeal:44, win:41, lastActive:'4h ago', logins30:33, certs:'5 of 6', qbr:'9 Sep', trend:[45,60,70,75,85,90], credU:760, credCap:1200, sheet:'', dash:'https://ncs-dashboard-sigma.vercel.app', dashName:'NCS Group Account Intelligence', dashEmbed:'assets/ncs-dashboard.html?embed=1&sheet=13xcXJoePdHR2KYPqncaW4NoySyL9AXYmeueEGIQE5eQ' },
-    ].concat(this.state.ptAdded || []);
+      { id:'nemo', name:'Nemo Inc', region:'APAC', domain:'nemo.inc', email:'admin@nemo.inc', contactName:'Arjun Mehta', tier:'Registered', cap:10, ttft:'4.0h', accept:90, working:0, won:0, pipe:95, rev:0, avgDeal:0, win:0, lastActive:'1h ago', logins30:18, certs:'1 of 3', qbr:'15 Dec', trend:[10,20,30,40,45,55], credU:428, credCap:1500,
+        status:'active', invitedAt:'12 Nov', acceptedAt:'13 Nov', permissions:{ discoveryMode:'approval', enrichment:true, campaigning:true, shareSignals:true },
+        credits:{ period:'Q4 2026', quota:{ accounts:200, emails:1000, phones:300 }, used:{ accounts:46, emails:310, phones:72 } } },
+      { id:'dori', name:'Dori', region:'APAC', domain:'dori.co', email:'admin@dori.co', contactName:'Mei Lin Tan', tier:'Registered', cap:10, ttft:null, accept:null, working:0, won:0, pipe:0, rev:0, lastActive:'', credU:0, credCap:1000,
+        status:'invited', invitedAt:'28 Nov', permissions:{ discoveryMode:'off', enrichment:true, campaigning:false, shareSignals:false },
+        credits:{ period:'Q4 2026', quota:{ accounts:150, emails:600, phones:250 }, used:{ accounts:0, emails:0, phones:0 } } },
+    ].concat(this.state.ptAdded || []).map(p => {
+      // Partner-module fields (status, permissions, quarterly credits). Older seed rows get defaults derived from their single credit pool.
+      const split = n => { const a = Math.round(n * .2), e = Math.round(n * .6); return { accounts: a, emails: e, phones: n - a - e }; };
+      return Object.assign({ status: 'active', contactName: '', invitedAt: '',
+        permissions: { discoveryMode: p.id === 'cap' ? 'notify' : 'off', enrichment: true, campaigning: true, shareSignals: false },
+        credits: { period: 'Q4 2026', quota: split(p.credCap || 0), used: split(p.credU || 0) },
+        requiredFieldIds: (this.state.ptFields || []).map(f => f.id) }, p);
+    });
   }
   // Baked from the dashboards' real feeds (2026-09-03); live postMessage feeds overwrite these
   ptSeedData() {
@@ -17349,7 +17528,7 @@ class Component extends DCLogic {
     const shown = unassigned.filter(r => r.fit >= minFit && (!q || r.name.toLowerCase().indexOf(q) >= 0));
     const sel = (S.ptSel || []).filter(n => unassigned.some(r => r.name === n && !r.allocPid));
     const chosen = S.ptChosen && byId[S.ptChosen] ? S.ptChosen : null;
-    const tab = S.ptTab || 'alloc';
+    const tab = S.ptTab || 'partners';
     const stalledTotal = partners.reduce((a, p) => a + stOf(p.id).length, 0);
     const wonTotal = partners.reduce((a, p) => a + p.won, 0);
     const workTotal = partners.reduce((a, p) => a + p.working + liveOf(p.id).length, 0);
@@ -17429,7 +17608,7 @@ class Component extends DCLogic {
       goPartners: () => this.setState({ view: 'partners' }),
       ptStatFrames: partners.filter(p => p.dashEmbed).map(p => ({ k: p.id, src: p.dashEmbed + '&stats=1' })),
       ptKpis: [
-        { lab: 'Partners', val: String(partners.length), sub: 'in the network', attn: false },
+        { lab: 'Partners', val: String(partners.length), sub: (() => { const a = partners.filter(p => p.status === 'active').length, i = partners.filter(p => p.status === 'invited').length; return a + ' active' + (i ? ' · ' + i + ' invited' : ''); })(), attn: false },
         { lab: 'Unworked P0s', val: (() => { const lvs = S.ptLive || {}; let n = 0, any = false;
             partners.forEach(p => { const lv = lvs[p.id] || PT_SEED[p.id]; if (lv) { any = true; n += Math.max(0, (lv.tiers.P0 || 0) - (p.working + liveOf(p.id).length) - p.won); } });
             return any ? n.toLocaleString('en-US') : '\u2014'; })(), sub: 'P0s nobody is working', attn: true },
@@ -17437,13 +17616,13 @@ class Component extends DCLogic {
         { lab: 'In queue', val: String(unassigned.length), sub: 'waiting for an owner', attn: false },
         { lab: 'Sourced pipeline', val: (() => { const t = partners.reduce((a, p) => a + (p.pipe || 0), 0); return t >= 1000 ? '$' + (Math.round(t / 10) / 100) + 'M' : '$' + t + 'k'; })(), sub: '$' + partners.reduce((a, p) => a + (p.rev || 0), 0) + 'k closed by partners', attn: false },
       ].map(k => Object.assign(k, { valC: k.attn ? 'var(--warning)' : 'var(--text)' })),
-      ptTabs: [{ k: 'alloc', l: 'Allocation' }, { k: 'partners', l: 'Partners' }, { k: 'reporting', l: 'Reporting' }].map(t => ({
+      ptTabs: [{ k: 'partners', l: 'Partners' }, { k: 'alloc', l: 'Unallocated accounts' }, { k: 'approvals', l: 'Approvals' }, { k: 'reporting', l: 'Reporting' }].map(t => ({
         l: t.l, on: tab === t.k,
         bg: tab === t.k ? 'var(--accent-soft)' : 'transparent', col: tab === t.k ? 'var(--accent-hover)' : 'var(--text-secondary)',
         ring: tab === t.k ? 'inset 0 0 0 1px rgba(var(--accent-rgb),.3)' : 'none',
         pick: () => this.setState({ ptTab: t.k, ptDetail: null }),
       })),
-      ptIsAlloc: tab === 'alloc', ptIsPartners: tab === 'partners', ptIsReporting: tab === 'reporting',
+      ptIsAlloc: tab === 'alloc', ptIsPartners: tab === 'partners', ptIsReporting: tab === 'reporting', ptIsApprovals: tab === 'approvals',
       ptChromeOn: !(tab === 'partners' && S.ptDetail != null),
       ...(() => { const dp = tab === 'partners' ? partners.find(p => p.id === S.ptDetail) : null;
         const on = !!(dp && dp.dashEmbed && S.ptEmbedAlt !== true);
@@ -17499,11 +17678,12 @@ class Component extends DCLogic {
         seg: r.seg, segC: r.segC, segB: r.segB,
         allocOn: !!r.allocPid, unalloc: !r.allocPid,
         allocName: r.allocPid && byId[r.allocPid] ? byId[r.allocPid].name : '',
+        ...(() => { const m = r.allocPid && (S.ptAsgMeta || {})[r.name]; return { hasMeta: !!m, allocMeta: m ? m.pri + (m.usd ? ' · ' + this.ptUsd(m.usd) : '') : '' }; })(),
         allocLogo: r.allocPid && byId[r.allocPid] ? this._imgSty(byId[r.allocPid].logo || ('https://www.google.com/s2/favicons?domain=' + byId[r.allocPid].domain + '&sz=64'), 14, 3) : '',
         on, off: !on, rowBg: on ? 'var(--accent-soft)' : 'transparent',
         toggle: () => { if (r.allocPid) return; this.setState(s => { const cur = new Set(s.ptSel || []); if (cur.has(r.name)) { cur.delete(r.name); } else { cur.add(r.name); } return { ptSel: [...cur] }; }); },
       }; }),
-      ptOpts: partners.map(p => { const live = liveOf(p.id).length; const load = p.working + live; const pct = Math.min(100, Math.round(load / p.cap * 100)); const on = chosen === p.id; return {
+      ptOpts: partners.filter(p => p.status === 'active').map(p => { const live = liveOf(p.id).length; const load = p.working + live; const pct = Math.min(100, Math.round(load / p.cap * 100)); const on = chosen === p.id; return {
         name: p.name, initials: initialsOf(p.name), logoSty18: this._imgSty(p.logo || ('https://www.google.com/s2/favicons?domain=' + (p.domain || ((p.email || 'x@example.com').split('@')[1])) + '&sz=64'), 18, 3),
         meta: (() => { const lv = (S.ptLive || {})[p.id] || PT_SEED[p.id];
           return lv ? lv.accounts.toLocaleString('en-US') + ' accounts \u00b7 ' + (lv.tiers.P0 || 0) + ' P0' + (p.accept != null ? ' \u00b7 ' + p.accept + '%' : '') : p.region + (p.accept != null ? ' \u00b7 ' + p.accept + '% accept' : ' \u00b7 new'); })(),
@@ -17511,15 +17691,40 @@ class Component extends DCLogic {
         bg: on ? 'var(--accent-soft)' : 'var(--surface)', ring: on ? 'inset 0 0 0 1.5px var(--accent)' : 'inset 0 0 0 1px var(--border)',
         pick: () => this.setState({ ptChosen: on ? null : p.id }),
       }; }),
-      ptAssignOff: !(sel.length && chosen),
-      ptAssignLbl: sel.length ? ('Assign ' + sel.length + (sel.length > 1 ? ' accounts' : ' account')) : 'Assign accounts',
-      ptAssignBg: (sel.length && chosen) ? 'var(--accent)' : 'var(--border-strong)',
-      ptAssign: () => { if (!sel.length || !chosen) return;
-        const next = Object.assign({}, S.ptAssigned || {});
-        sel.forEach(n => { next[n] = chosen; });
-        this.setState(s => ({ ptAssigned: next, ptSel: [], ptQNames: [...new Set([...(s.ptQNames || []), ...sel])] }));
-        this.toast(sel.length + (sel.length > 1 ? ' accounts' : ' account') + ' assigned to ' + byId[chosen].name + '. Source updated in Prospects.');
-      },
+      ...(() => {
+        // Priority (P0–P3) and expected pipeline, set at the moment of assigning
+        const tierOf = r => r.realTier && r.realTier !== 'Unranked' ? r.realTier : (r.fit >= 90 ? 'P0' : r.fit >= 80 ? 'P1' : r.fit >= 70 ? 'P2' : 'P3');
+        const one = sel.length === 1 ? qAll.find(r => r.name === sel[0]) : null;
+        const pri = S.ptAsgPri || (one ? tierOf(one) : 'P1');
+        const raw = S.ptAsgPipe || '';
+        const parseUsd = v => { const t = String(v).trim().toLowerCase().replace(/[$,\s]/g, ''); if (!t) return 0;
+          const m = t.match(/^(\d+(?:\.\d+)?)(k|m|mn)?$/); if (!m) return null;
+          return Math.round(parseFloat(m[1]) * (m[2] === 'k' ? 1e3 : m[2] ? 1e6 : 1)); };
+        const usd = parseUsd(raw), bad = usd === null;
+        const ready = sel.length && chosen && !bad;
+        const nTxt = sel.length + (sel.length > 1 ? ' accounts' : ' account');
+        return {
+          ptPriOpts: ['P0', 'P1', 'P2', 'P3'].map(k => ({ l: k, on: pri === k,
+            bg: pri === k ? 'var(--accent)' : 'transparent', col: pri === k ? '#fff' : 'var(--text-secondary)',
+            pick: () => this.setState({ ptAsgPri: k }) })),
+          ptPriHint: one && !S.ptAsgPri ? 'Suggested from ' + one.name + '’s signal tier' : 'P0 is the most urgent',
+          ptPipeRaw: raw, onPtPipe: ev => this.setState({ ptAsgPipe: ev.target.value }),
+          ptPipeChips: [250000, 500000, 1000000, 2000000].map(v => ({ l: this.ptUsd(v), on: usd === v,
+            bd: usd === v ? 'var(--accent)' : 'var(--border)', col: usd === v ? 'var(--accent-hover)' : 'var(--text-2)', bg: usd === v ? 'var(--accent-soft)' : 'var(--surface)',
+            pick: () => this.setState({ ptAsgPipe: String(v) }) })),
+          ptPipeErr: bad ? 'Use a number like 500000, 500K or 1.2M' : '',
+          ptPipeBd: bad ? 'var(--negative)' : 'var(--border)',
+          ptPipeHint: !bad && usd ? this.ptUsd(usd) + (sel.length > 1 ? ' per account · ' + this.ptUsd(usd * sel.length) + ' total' : ' expected pipeline') : 'Optional. Your estimate for this deal, in USD.',
+          ptAssignOff: !ready,
+          ptAssignLbl: sel.length ? ('Assign ' + nTxt + ' as ' + pri) : 'Assign accounts',
+          ptAssignBg: ready ? 'var(--accent)' : 'var(--border-strong)',
+          ptAssign: () => { if (!ready) return;
+            const next = Object.assign({}, S.ptAssigned || {}), meta = Object.assign({}, S.ptAsgMeta || {});
+            sel.forEach(n => { next[n] = chosen; meta[n] = { pri, usd: usd || 0 }; });
+            this.setState(s => ({ ptAssigned: next, ptAsgMeta: meta, ptSel: [], ptAsgPri: null, ptAsgPipe: '', ptQNames: [...new Set([...(s.ptQNames || []), ...sel])] }));
+            this.toast(nTxt + ' assigned to ' + byId[chosen].name + ' as ' + pri + (usd ? ', ' + this.ptUsd(usd) + (sel.length > 1 ? ' each' : '') + ' expected pipeline' : '') + '.');
+          },
+        }; })(),
       ptAuto: () => { if (!shown.length) { this.toast('Nothing in the queue matches these filters.'); return; }
         const order = partners.map(p => ({ id: p.id, room: Math.max(0, p.cap - p.working - liveOf(p.id).length) })).sort((a, b) => b.room - a.room);
         const next = Object.assign({}, S.ptAssigned || {}); let i = 0;
@@ -17535,7 +17740,7 @@ class Component extends DCLogic {
           { k: 'em', l: 'EMAILS', pick: 'Verified emails %', sub: 'Contacts with a verified work email', w: '70px' },
           { k: 'unr', l: 'UNRANKED', pick: 'Unranked %', sub: 'Share of the portfolio with no signal found yet', w: '84px' },
         ];
-        const on = Object.assign({ contacts: true, p1: true }, S.ptCols || {});
+        const on = Object.assign({ contacts: false, p1: false }, S.ptCols || {});
         const active = PT_XCOLS.filter(c => on[c.k]);
         const xVal = (p, k) => { const lv = (S.ptLive || {})[p.id] || PT_SEED[p.id]; if (!lv) return '\u2014';
           if (k === 'contacts') return lv.contacts ? lv.contacts.toLocaleString('en-US') : '\u2014';
@@ -17551,7 +17756,7 @@ class Component extends DCLogic {
           ptColsFlip: () => this.setState(s => ({ ptColsOpen: !s.ptColsOpen })),
           ptColsClose: () => this.setState({ ptColsOpen: false }),
           ptColsItems: PT_XCOLS.map(c => ({ l: c.pick, sub: c.sub, on: !!on[c.k], boxBg: on[c.k] ? 'var(--accent)' : 'var(--surface)', boxBd: on[c.k] ? 'var(--accent)' : 'var(--border)',
-            flip: () => this.setState(s => { const eff = Object.assign({ contacts: true, p1: true }, s.ptCols || {}); return { ptCols: { ...(s.ptCols || {}), [c.k]: !eff[c.k] } }; }) })),
+            flip: () => this.setState(s => { const eff = Object.assign({ contacts: false, p1: false }, s.ptCols || {}); return { ptCols: { ...(s.ptCols || {}), [c.k]: !eff[c.k] } }; }) })),
         }; })(),
       ptEmpFilter: [['', 'All sizes']].concat(EMP_B.map(b => [b[0], b[0]])).map(o => ({ l: o[1], on: (S.ptEmpF || '') === o[0], bg: (S.ptEmpF || '') === o[0] ? 'var(--accent-soft)' : 'transparent', col: (S.ptEmpF || '') === o[0] ? 'var(--accent-hover)' : 'var(--text-secondary)', pick: () => this.setState({ ptEmpF: o[0] || null }) })),
       ptEmpFNote: S.ptEmpF ? 'Ranked by share of accounts with ' + S.ptEmpF + ' employees' : '',
@@ -17585,7 +17790,7 @@ class Component extends DCLogic {
           p0open: p0open == null ? '\u2014' : String(p0open),
           p0C: p0open > 0 ? 'var(--warning)' : 'var(--text-muted)',
           p0n: lv ? (lv.tiers.P0 || 0).toLocaleString('en-US') : '\u2014',
-          xCells: (() => { const on2 = Object.assign({ contacts: true, p1: true }, S.ptCols || {}); const defs = [['contacts','88px'],['p1','72px'],['em','70px'],['unr','84px']];
+          xCells: (() => { const on2 = Object.assign({ contacts: false, p1: false }, S.ptCols || {}); const defs = [['contacts','88px'],['p1','72px'],['em','70px'],['unr','84px']];
             return defs.filter(d2 => on2[d2[0]]).map(d2 => { const k = d2[0]; const lv2 = lvReal || PT_SEED[p.id];
               let v = '\u2014';
               if (lv2) { const t = lv2.tiers || {};
@@ -17600,6 +17805,15 @@ class Component extends DCLogic {
           syncing: false, noFeed: !lv && !p.dashEmbed,
           logoSty18: this._imgSty(p.logo || ('https://www.google.com/s2/favicons?domain=' + (p.domain || ((p.email || 'x@example.com').split('@')[1])) + '&sz=64'), 18, 3),
           name: p.name, region: p.region, initials: initialsOf(p.name),
+          ...(() => { const ST3 = { invited: ['Invited', 'var(--warning-soft)', 'var(--warning)'], active: ['Active', 'var(--accent-soft)', 'var(--accent-hover)'], deactivated: ['Deactivated', 'var(--surface-soft)', 'var(--text-muted)'] }[p.status] || ['Active', 'var(--accent-soft)', 'var(--accent-hover)'];
+            const cr = p.credits, sum = o => (o.accounts || 0) + (o.emails || 0) + (o.phones || 0);
+            const qt = sum(cr.quota), us = sum(cr.used), cp = qt ? Math.min(100, Math.round(us / qt * 100)) : 0;
+            const nAlloc = (lv ? lv.accounts : 0) + live;
+            return { stL: ST3[0], stBg: ST3[1], stC: ST3[2], hasHealth: p.status === 'active',
+              allocN: nAlloc.toLocaleString('en-US'), allocSub: lv ? (lv.contacts ? lv.contacts.toLocaleString('en-US') + ' contacts' : 'accounts only') : (live ? 'assigned by you' : 'none yet'),
+              credTxt: us.toLocaleString('en-US') + ' / ' + qt.toLocaleString('en-US'), credW: Math.max(cp ? 3 : 0, cp) + '%', credC: capColor(cp),
+              credTip: cr.period + ' · Accounts ' + cr.used.accounts.toLocaleString('en-US') + '/' + cr.quota.accounts.toLocaleString('en-US') + ' · Emails ' + cr.used.emails.toLocaleString('en-US') + '/' + cr.quota.emails.toLocaleString('en-US') + ' · Phones ' + cr.used.phones.toLocaleString('en-US') + '/' + cr.quota.phones.toLocaleString('en-US'),
+              lastAct: p.status === 'invited' ? 'Invited ' + (p.invitedAt || 'just now') : (p.lastActive || '—') }; })(),
           statusL: isNew ? 'New' : risk ? 'At risk' : watch ? 'Watch' : 'On track',
           statusC: isNew ? 'var(--text-secondary)' : risk ? 'var(--negative)' : watch ? 'var(--warning)' : 'var(--accent-hover)',
           dotC: isNew ? 'var(--border-strong)' : risk ? 'var(--negative)' : watch ? 'var(--warning)' : 'var(--accent)',
@@ -17670,7 +17884,9 @@ class Component extends DCLogic {
             { lab: 'Stalled', val: String(stn), sub: stn ? 'no touch past SLA' : 'nothing past SLA', valC: stn ? 'var(--warning)' : 'var(--text)' },
           ],
           hasAccts: accts.length > 0, noAccts: accts.length === 0,
-          accounts: accts.map(r => { const isSt = !!ST[r.name]; return {
+          accounts: accts.map(r => { const isSt = !!ST[r.name]; const am = (S.ptAsgMeta || {})[r.name]; return {
+            pri: am ? am.pri : '—', priBg: am ? { P0:'var(--accent-deep)', P1:'var(--accent-hover)', P2:'var(--accent)', P3:'var(--surface-soft)' }[am.pri] : 'transparent', priC: am && am.pri !== 'P3' ? '#fff' : 'var(--text-secondary)',
+            pipeV: am && am.usd ? this.ptUsd(am.usd) : '—',
             name: r.name, domain: r.domain, initials: r.initials, logoBg: r.logoBg, logoFg: r.logoFg, logoSty16: r.logoSty16,
             fit: String(r.fit), fitC: r.fitColor, fitW: r.fit + '%', signal: r.signal, sigColor: r.sigColor,
             stateL: isSt ? 'Stalled' : 'Working', stateC: isSt ? 'var(--warning)' : 'var(--accent-hover)', stateB: isSt ? 'var(--surface-2)' : 'var(--accent-soft)',
@@ -17751,20 +17967,96 @@ class Component extends DCLogic {
         return partners.map(p => { const wk = p.working + liveOf(p.id).length; const tot = wk + p.won;
           return { name: p.name, tot: String(tot), wonW: (p.won / max * 100) + '%', wkW: (wk / max * 100) + '%' }; }); })(),
       ptAddOpen: !!S.ptAddOpen,
-      ptOpenAdd: () => this.setState({ ptAddOpen: true, ptDraft: { name: '', region: 'West', cap: '10', email: '' } }),
-      ptCloseAdd: () => this.setState({ ptAddOpen: false }),
-      ptDName: draft.name || '', onPtDName: (ev) => this.setState({ ptDraft: Object.assign({}, draft, { name: ev.target.value }) }),
-      ptDEmail: draft.email || '', onPtDEmail: (ev) => this.setState({ ptDraft: Object.assign({}, draft, { email: ev.target.value }) }),
-      ptDCap: draft.cap || '10', onPtDCap: (ev) => this.setState({ ptDraft: Object.assign({}, draft, { cap: ev.target.value }) }),
-      ptDRegion: draft.region || 'West', onPtDRegion: (ev) => this.setState({ ptDraft: Object.assign({}, draft, { region: ev.target.value }) }),
-      ptCreateOff: !((draft.name || '').trim()),
-      ptCreateBg: ((draft.name || '').trim()) ? 'var(--accent)' : 'var(--border-strong)',
-      ptCreate: () => { const nm = (draft.name || '').trim(); if (!nm) return;
-        const id = 'p' + ((S.ptAdded || []).length + 1);
-        const p = { id, name: nm, region: draft.region || 'West', email: (draft.email || '').trim() || null, cap: Math.max(1, parseInt(draft.cap, 10) || 10), ttft: null, accept: null, working: 0, won: 0, credU: 0, credCap: 600 };
-        this.setState({ ptAdded: (S.ptAdded || []).concat([p]), ptAddOpen: false });
-        this.toast(nm + ' added.' + ((draft.email || '').trim() ? ' Invite sent to ' + draft.email.trim() + '.' : ''));
-      },
+      ptOpenAdd: () => this.setState(s => ({ ptAddOpen: true, ptStep: 1, ptStepErr: false, ptCancelAsk: false,
+        ptDraft: { name: '', contact: '', email: '', region: 'APAC', disc: 'off', enrich: true, camp: true, signals: false, qAcc: '200', qEm: '1000', qPh: '300', fields: (s.ptFields || []).map(f => f.id), touched: false } })),
+      ...(() => {
+        // Add partner wizard (A2–A6): Details → Permissions → Credits → Required fields → Review and send invite
+        const d = draft, step = S.ptStep || 1, fields = S.ptFields || [];
+        const set = patch => this.setState(s => ({ ptDraft: Object.assign({}, s.ptDraft || {}, patch, { touched: true }) }));
+        const nameOk = !!(d.name || '').trim();
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((d.email || '').trim());
+        const err = !!S.ptStepErr;
+        const num = v => Math.max(0, parseInt(v, 10) || 0);
+        const fmt = n => n.toLocaleString('en-US');
+        const STEPS = ['Details', 'Permissions', 'Credits', 'Fields', 'Review'];
+        const DISC = [
+          { k: 'off', l: 'Off', h: 'Partner works only on accounts you assign' },
+          { k: 'notify', l: 'On, notify me', h: 'Partner can add accounts; you’re notified' },
+          { k: 'approval', l: 'On, needs my approval', h: 'Accounts the partner adds stay locked until you approve' } ];
+        const TOG = [
+          { k: 'enrich', l: 'Enrichment', h: 'Partner can reveal emails and phone numbers' },
+          { k: 'camp', l: 'Campaigning', h: 'Partner can run outreach campaigns' },
+          { k: 'signals', l: 'Share HP signals with this partner', h: 'Signals on assigned accounts appear as columns for the partner' } ];
+        const TYPE_L = { single_select: 'Single select', text: 'Text', number: 'Number', currency: 'Currency', date: 'Date' };
+        const close = () => this.setState({ ptAddOpen: false, ptCancelAsk: false, ptStep: 1, ptStepErr: false });
+        const goStep = n => this.setState({ ptStep: n, ptStepErr: false });
+        const picked = fields.filter(f => (d.fields || []).includes(f.id));
+        const onOff = b => b ? 'On' : 'Off';
+        return {
+          ptStepN: String(step),
+          ptS1: step === 1, ptS2: step === 2, ptS3: step === 3, ptS4: step === 4, ptS5: step === 5,
+          ptSteps: STEPS.map((l, i) => { const n = i + 1, cur = n === step, done = n < step;
+            return { n: String(n), l, done, notDone: !done,
+              dotBg: cur ? 'var(--accent)' : done ? 'var(--accent-soft)' : 'var(--surface-soft)',
+              dotC: cur ? '#fff' : done ? 'var(--accent-hover)' : 'var(--text-muted)',
+              lblC: cur ? 'var(--text)' : done ? 'var(--accent-hover)' : 'var(--text-muted)',
+              cur: done ? 'pointer' : 'default',
+              go: () => { if (done) goStep(n); } }; }),
+          ptStepTitle: ['Details', 'Permissions', 'Credits', 'Required fields', 'Review'][step - 1],
+          // Step 1: details
+          ptDName: d.name || '', onPtDName: ev => set({ name: ev.target.value }),
+          ptDContact: d.contact || '', onPtDContact: ev => set({ contact: ev.target.value }),
+          ptDEmail: d.email || '', onPtDEmail: ev => set({ email: ev.target.value }),
+          ptDRegion: d.region || 'APAC', onPtDRegion: ev => set({ region: ev.target.value }),
+          ptErrName: err && !nameOk ? 'Enter the partner’s name' : '',
+          ptErrEmail: err && !emailOk ? ((d.email || '').trim() ? 'Enter a valid email, like admin@nemo.inc' : 'Enter the contact’s email') : '',
+          ptNameBd: err && !nameOk ? 'var(--negative)' : 'var(--border)',
+          ptEmailBd: err && !emailOk ? 'var(--negative)' : 'var(--border)',
+          // Step 2: permissions
+          ptDisc: DISC.map(o => { const on = (d.disc || 'off') === o.k;
+            return { l: o.l, h: o.h, on, bd: on ? 'var(--accent)' : 'var(--border)', bg: on ? 'var(--accent-soft)' : 'var(--surface)', ring: on ? 'var(--accent)' : 'var(--border-strong)', pick: () => set({ disc: o.k }) }; }),
+          ptToggles: TOG.map(t => { const on = !!d[t.k];
+            return { l: t.l, h: t.h, on, stateL: onOff(on), trackBg: on ? 'var(--accent)' : 'var(--border-strong)', knobX: on ? '18px' : '2px', flip: () => set({ [t.k]: !on }) }; }),
+          // Step 3: credits
+          ptPeriod: 'Q4 2026 · 1 Oct to 31 Dec',
+          ptDQAcc: d.qAcc == null ? '' : String(d.qAcc), onPtDQAcc: ev => set({ qAcc: ev.target.value }),
+          ptDQEm: d.qEm == null ? '' : String(d.qEm), onPtDQEm: ev => set({ qEm: ev.target.value }),
+          ptDQPh: d.qPh == null ? '' : String(d.qPh), onPtDQPh: ev => set({ qPh: ev.target.value }),
+          // Step 4: required fields
+          ptFieldItems: fields.map(f => { const on = (d.fields || []).includes(f.id);
+            return { l: f.name, sub: TYPE_L[f.type] + (f.options ? ': ' + f.options.join(', ') : ''), on,
+              boxBg: on ? 'var(--accent)' : 'var(--surface)', boxBd: on ? 'var(--accent)' : 'var(--border-strong)',
+              flip: () => set({ fields: on ? (d.fields || []).filter(x => x !== f.id) : (d.fields || []).concat([f.id]) }) }; }),
+          ptFieldsCount: picked.length + ' of ' + fields.length + ' selected',
+          ptManageFields: () => this.toast('Custom field settings arrive in Phase 3. These are HP’s default fields.'),
+          // Step 5: review
+          ptRv: [
+            { t: 'Details', edit: () => goStep(1), rows: [['Partner name', (d.name || '').trim()], ['Contact name', (d.contact || '').trim() || '—'], ['Contact email', (d.email || '').trim()], ['Region', d.region || 'APAC']] },
+            { t: 'Permissions', edit: () => goStep(2), rows: [['Discovery', (DISC.find(o => o.k === (d.disc || 'off')) || DISC[0]).l], ['Enrichment', onOff(d.enrich)], ['Campaigning', onOff(d.camp)], ['HP signals shared', onOff(d.signals)]] },
+            { t: 'Credits', edit: () => goStep(3), rows: [['Period', 'Q4 2026'], ['Accounts', fmt(num(d.qAcc))], ['Emails', fmt(num(d.qEm))], ['Phones', fmt(num(d.qPh))], ['Billed to', 'HP']] },
+            { t: 'Required fields', edit: () => goStep(4), rows: [['Fields', picked.length ? picked.map(f => f.name).join(', ') : 'None']] },
+          ].map(sc => ({ t: sc.t, edit: sc.edit, rows: sc.rows.map(r => ({ k: r[0], v: r[1] })) })),
+          // Footer and cancel
+          ptWzHasBack: step > 1, ptWzNotLast: step < 5, ptWzLast: step === 5,
+          ptWzBack: () => goStep(Math.max(1, step - 1)),
+          ptWzNext: () => { if (step === 1 && !(nameOk && emailOk)) { this.setState({ ptStepErr: true }); return; } goStep(Math.min(5, step + 1)); },
+          ptWzCancel: () => { if (d.touched && !S.ptCancelAsk) this.setState({ ptCancelAsk: true }); else close(); },
+          ptCancelAsk: !!S.ptCancelAsk,
+          ptWzKeep: () => this.setState({ ptCancelAsk: false }),
+          ptWzDiscard: close,
+          ptWzSend: () => { if (!(nameOk && emailOk)) { this.setState({ ptStep: 1, ptStepErr: true }); return; }
+            const em = d.email.trim(), nm = d.name.trim();
+            const q = { accounts: num(d.qAcc), emails: num(d.qEm), phones: num(d.qPh) };
+            const p = { id: 'p' + Date.now().toString(36), name: nm, contactName: (d.contact || '').trim(), email: em, domain: em.split('@')[1], region: d.region || 'APAC',
+              tier: 'Registered', cap: 10, ttft: null, accept: null, working: 0, won: 0, pipe: 0, rev: 0, lastActive: '',
+              credU: 0, credCap: q.accounts + q.emails + q.phones, status: 'invited', invitedAt: 'just now',
+              permissions: { discoveryMode: d.disc || 'off', enrichment: !!d.enrich, campaigning: !!d.camp, shareSignals: !!d.signals },
+              credits: { period: 'Q4 2026', quota: q, used: { accounts: 0, emails: 0, phones: 0 } },
+              requiredFieldIds: (d.fields || []).slice() };
+            this.setState(s => ({ ptAdded: (s.ptAdded || []).concat([p]), ptAddOpen: false, ptCancelAsk: false, ptStep: 1, ptStepErr: false, ptTab: 'partners', ptDetail: null }));
+            this.toast('Invite sent to ' + em);
+          },
+        }; })(),
     };
   }
   state = {
@@ -17791,7 +18083,11 @@ class Component extends DCLogic {
     assembling: false, scheduled: this.props && this.props.scheduleDefault === false ? false : true,
     acctKey: 'philips', acctTab: 'overview', icpHover: false, compBriefIdx: null, wfModalOpen: false, techModalOpen: false, selAccts: [], agentTab: 'workflows', connTab: 'overview', integFilter: 'All', integDrawerKey: null, integSearch: '', integTab: 'my', integConfigKey: null, integConfigTab: 'connection', paulaOpen: false, paulaThread: [], paulaInput: '', paulaThinking: false, pausedWf: [], segSel: null, segCreateOpen: false, segCompact: true, segPropsHidden: [], segDetailTab: 'members', segCrmSync: true, seqSel: null, agentSel: null, seqStepAdds: 0,
     wsAddAcctOpen: false, wsMoreOpen: false, showPartners: false,
-    ptTab: 'alloc', ptSel: [], ptChosen: null, ptAdded: [], ptAssigned: { Atlassian:'nt', Plaid:'av', Notion:'bl', Recurly:'sm', Gusto:'sm' }, ptStalled: { Recurly:1, Gusto:1, Plaid:1 }, ptAddOpen: false, ptDraft: {}, ptMinFit: 0, ptQ: '', wsSubView: null, wsActiveView: 'all', wsColMenu: null, collapsedGroups: [], wsAddColOpen: false, wsViewMenu: null, wsAiFilterOpen: false, wsMoreViewsOpen: false, wsCreateViewOpen: false, wsAddColTab: 'library',
+    ptTab: 'partners', ptSel: [], ptChosen: null, ptAdded: [], ptAssigned: { Atlassian:'nt', Plaid:'av', Notion:'bl', Recurly:'sm', Gusto:'sm', Philips:'nemo', Udemy:'nemo' }, ptAsgMeta: { Philips: { pri:'P0', usd:500000 }, Udemy: { pri:'P1', usd:250000 } }, ptAsgPri: null, ptAsgPipe: '', ptStep: 1, ptStepErr: false, ptCancelAsk: false,
+    ptFields: [
+      { id:'meet', name:'Meeting status', type:'single_select', options:['Not started','Scheduled','Held','No-show'], required:true },
+      { id:'prod', name:'Product interest', type:'single_select', options:['Printers','Laptops','Workstations','Accessories'], required:true },
+      { id:'deal', name:'Deal value', type:'currency', required:true } ], ptStalled: { Recurly:1, Gusto:1, Plaid:1 }, ptAddOpen: false, ptDraft: {}, ptMinFit: 0, ptQ: '', wsSubView: null, wsActiveView: 'all', wsColMenu: null, collapsedGroups: [], wsAddColOpen: false, wsViewMenu: null, wsAiFilterOpen: false, wsMoreViewsOpen: false, wsCreateViewOpen: false, wsAddColTab: 'library',
     oppView: 'board', oppSel: null, nbaDone: false, setTab: 'profile', setTgl: {}, setToast: null, roleExp: 'owner', navCollapsed: true, notifDrawerOpen: false, notifDismissed: [], notifTab: 'inbox', ctFullPage: false, acctOppSubTab: 'crm', acctOppSel: null, acctWsSel: null, acctWsTab: 'rationale', wsCollapsed: [],
     dPhase: 'hero', discEntity: 'companies', dHist: null, dThinkCollapsed: false, discAddOpen: false, discFilterOpen: null, discQuery: '', discSelAccts: [], discSegModal: false, discEnrichType: 'deep', discSegChoice: 'Pricing-intent', discSegDropOpen: false, discDrawerKey: null, discFullPage: false, discAcctTab: 'overview', discFavQueries: ['Series B\u2013D fintechs in the US hiring RevOps','Companies that churned off Clearbit this year'], discHistFilter: 'all',
     sigSubTab: 'matters', sigDetailIdx: null,
